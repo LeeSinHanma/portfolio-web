@@ -86,22 +86,25 @@ export default function ProjectDialog({ project, onClose }) {
             <span key={item}>{item}</span>
           ))}
         </div>
-        {project.media && (
-          <div className="project-demo">
-            <h3>A look inside RideOut</h3>
-            <p>Original app recording. Press play to explore.</p>
+        {project.media?.video && (
+          <div
+            className={`project-demo ${project.media.videoVertical ? 'project-demo-vertical' : ''}`}
+          >
+            <h3>{project.media.videoTitle}</h3>
+            <p>{project.media.videoNote}</p>
             {videoError ? (
               <p className="media-error" role="status">
-                The recording could not load. You can still explore the app on
-                Google Play below.
+                The recording could not load.
+                {project.links.length > 0 &&
+                  ' You can still explore the project using the links below.'}
               </p>
             ) : (
               <video
                 controls
                 playsInline
                 preload="none"
-                poster={project.media.map}
-                aria-label="RideOut original app demonstration"
+                poster={project.media.poster}
+                aria-label={project.media.videoLabel}
                 onError={() => setVideoError(true)}
               >
                 <source src={project.media.video} type="video/mp4" />

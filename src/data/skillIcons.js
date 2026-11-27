@@ -42,4 +42,12 @@ export const skillIcons = {
   'Google Maps API': { logo: 'googlemaps', monochrome: true },
   'Google Play Console': { logo: 'googleplay', monochrome: true },
   'CI/CD concepts': { symbol: 'pipeline', color: '#c7dba7' },
+  Vite: { logo: 'vite' },
+  GDScript: { symbol: 'code', color: '#7fb4e3' },
+  Bash: { logo: 'bash', monochrome: true },
+  'Godot Engine': { logo: 'godot' },
+  Blender: { logo: 'blender' },
+  'Sprite animation pipelines': { symbol: 'film', color: '#f0b67f' },
+  'Game design & balancing': { symbol: 'sliders', color: '#ffcf6f' },
+  'Audio editing': { symbol: 'audio', color: '#b5c6f0' },
 }

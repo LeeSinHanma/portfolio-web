@@ -43,6 +43,43 @@ export default function ProjectVisual({ project }) {
         <span className="visual-corner mono">FLUTTER / ANDROID</span>
       </div>
     )
+  if (project.id === 'slashhero')
+    return (
+      <div className="project-visual slashhero-visual">
+        <span className="slashhero-streak streak-one" aria-hidden="true" />
+        <span className="slashhero-streak streak-two" aria-hidden="true" />
+        <img
+          className="slashhero-logo"
+          src={project.media.logo}
+          width="360"
+          height="314"
+          alt="Slash Hero"
+          loading="lazy"
+        />
+        <div className="phone phone-back">
+          <img
+            src={project.media.boss}
+            alt="Slash Hero boss fight against the Undead King in the graveyard area"
+            width="480"
+            height="853"
+            loading="lazy"
+          />
+        </div>
+        <div className="phone phone-front">
+          <img
+            src={project.media.combat}
+            alt="Slash Hero gameplay: a sword slash cutting through a row of goblins"
+            width="480"
+            height="853"
+            loading="lazy"
+          />
+        </div>
+        <div className="rideout-note slashhero-note">
+          <span className="live-dot" /> SWIPE. SLASH. HOLD THE WALL.
+        </div>
+        <span className="visual-corner mono">GODOT / ANDROID</span>
+      </div>
+    )
   if (project.id === 'sentrydrive')
     return (
       <div className="project-visual sentry-visual">

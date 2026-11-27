@@ -926,6 +926,61 @@ h1 em {
   right: -140px;
   top: -100px;
 }
+.slashhero-visual {
+  height: 500px;
+  color: #f1efd8;
+  background:
+    radial-gradient(circle at 70% 35%, #3c5a2e66, transparent 55%),
+    linear-gradient(160deg, #1d2e1c, #142014 60%, #101a10);
+}
+.slashhero-visual .phone {
+  border-color: #0d140c;
+  background: #0d140c;
+  box-shadow: 10px 24px 40px #00000080;
+}
+.slashhero-visual .phone::after {
+  background: #0d140c;
+}
+.slashhero-logo {
+  position: absolute;
+  left: 26px;
+  top: 22px;
+  width: 130px;
+  height: auto;
+  z-index: 2;
+  filter: drop-shadow(0 6px 12px #0008);
+}
+.slashhero-streak {
+  position: absolute;
+  height: 2px;
+  width: 140%;
+  left: -20%;
+  background: linear-gradient(90deg, transparent, #ffcf3f99 45%, #fffbe8 55%, transparent);
+  transform: rotate(-24deg);
+  opacity: 0.55;
+}
+.streak-one {
+  top: 62%;
+}
+.streak-two {
+  top: 30%;
+  opacity: 0.25;
+}
+.slashhero-note {
+  background: #ffcf3f;
+  color: #1d1a0c;
+  max-width: calc(100% - 110px);
+}
+.slashhero-note .live-dot {
+  background: #1d1a0c;
+}
+@media (max-width: 760px) {
+  .slashhero-logo {
+    left: 20px;
+    top: 18px;
+    width: 100px;
+  }
+}
 .visual-corner {
   position: absolute;
   top: 30px;
@@ -1053,6 +1108,120 @@ h1 em {
 .additional-project > svg {
   margin-left: 10px;
   flex-shrink: 0;
+}
+
+.github-work {
+  margin-top: 60px;
+}
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.repo-grid > li {
+  display: flex;
+}
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-height: 150px;
+  padding: 20px 20px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  transition:
+    border-color 0.25s,
+    transform 0.25s;
+}
+.repo-card:hover {
+  border-color: #576044;
+  transform: translateY(-2px);
+}
+.repo-card-placeholder {
+  background: linear-gradient(90deg, var(--surface), #23261e, var(--surface));
+  background-size: 200% 100%;
+  animation: repo-shimmer 1.4s linear infinite;
+}
+@keyframes repo-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.repo-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+.repo-language {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.repo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.repo-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font:
+    600 18px/1.3 Manrope,
+    sans-serif;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.repo-name > svg {
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.repo-card:hover .repo-name {
+  color: var(--accent);
+}
+.repo-card:hover .repo-name > svg {
+  transform: translate(3px, -3px);
+}
+.repo-description {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.repo-stars {
+  margin-top: auto;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+.github-all {
+  margin-top: 22px;
+}
+@media (max-width: 1100px) {
+  .repo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .github-work {
+    margin-top: 43px;
+  }
+  .repo-grid {
+    grid-template-columns: 1fr;
+  }
+  .repo-card {
+    min-height: 0;
+  }
 }
 
 /* About and toolkit */
@@ -1608,6 +1777,9 @@ h1 em {
   border-radius: 4px;
   display: block;
 }
+.project-demo-vertical video {
+  height: min(720px, 78vh);
+}
 .dialog-links {
   display: flex;
   flex-wrap: wrap;
@@ -1904,7 +2076,8 @@ h1 em {
   .project-card-featured .text-link {
     margin-top: 18px;
   }
-  .rideout-visual {
+  .rideout-visual,
+  .slashhero-visual {
     height: 480px;
   }
   .phone-front {
@@ -1945,7 +2118,7 @@ h1 em {
   .project-title-row h3 {
     font-size: 28px;
   }
-  .project-visual:not(.rideout-visual) {
+  .project-visual:not(.rideout-visual, .slashhero-visual) {
     height: 320px;
   }
   .eye-study,
@@ -2170,6 +2343,9 @@ h1 em {
   .project-demo video {
     height: 400px;
   }
+  .project-demo-vertical video {
+    height: min(640px, 75vh);
+  }
 }
 @media (max-width: 360px) {
   .shell {
@@ -2200,7 +2376,8 @@ h1 em {
     gap: 10px;
     font-size: var(--text-xs);
   }
-  .rideout-visual {
+  .rideout-visual,
+  .slashhero-visual {
     height: 480px;
   }
   .phone-front {

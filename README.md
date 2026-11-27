@@ -1,96 +1,139 @@
 # Kenny Dael Asan — Developer Portfolio
 
-A dark editorial portfolio built in the existing React 19 / Vite 8 JavaScript project. Uses the already-installed Three.js, React Three Fiber, and Drei dependencies. No application dependencies were added.
+**Live website: [kennydael-portfolio.vercel.app](https://kennydael-portfolio.vercel.app)**
 
-## Run locally
+A responsive single-page portfolio for Kenny Dael Asan, a software engineer and full-stack & mobile developer from Taguig City, Philippines. It presents seven projects, including the published Android app RideOut and the Godot game Slash Hero, alongside a skills toolkit, work history, education, and contact details. The hero features an interactive 3D phone running real RideOut screens, and a "Latest on GitHub" section loads public repositories live from the GitHub API.
 
-Use Node.js 22.12+ (or another version supported by the installed Vite package).
+![Desktop hero with the interactive 3D RideOut phone](docs/screenshots/desktop-hero.webp)
+
+## Features
+
+- **Responsive layout** for desktop, tablet, and mobile (breakpoints at 1500, 1100, 960, 760, and 360 px), built with CSS Grid and Flexbox.
+- **Smooth navigation** between sections, with a sticky header that highlights the current section, a mobile menu, and a skip link.
+- **Interactive 3D phone** (React Three Fiber): drag to turn, switch between RideOut's navigation and ride-summary screens, or pause. Visitors who prefer reduced motion, save data, or lack WebGL 2 get a static fallback.
+- **Seven projects** with six category filters (Mobile, Games, Web, AI & vision, Desktop) and accessible detail dialogs with contributions, links, and launch trailers for RideOut and Slash Hero.
+- **Live GitHub repositories:** the six most recently updated public repositories, fetched through a serverless function (`/api/github`) and cached on Vercel's CDN.
+- **Animations:** hover effects on cards and links, an animated hero headline, and loading placeholders. All motion is disabled for visitors who prefer reduced motion.
+- **Toolkit** of six skill groups with locally hosted technology logos and tooltips on hover, focus, or tap.
+- **Contact:** downloadable resume, copy-email button, email/phone links, GitHub, and LinkedIn.
+- **Accessibility and SEO:** keyboard focus handling in dialogs, labelled controls, Open Graph metadata, social-preview image, and a no-JavaScript fallback.
+
+## Technologies used
+
+| Area | Technologies |
+| --- | --- |
+| Framework | React 19, JavaScript (ES modules) |
+| Build tool | Vite 8 |
+| 3D | Three.js, React Three Fiber, Drei |
+| Styling | Hand-written CSS (custom properties, Grid, Flexbox, media queries); no CSS framework |
+| Data | GitHub REST API via a Vercel serverless function (`api/github.js`) |
+| Quality | ESLint (with React Hooks and React Refresh plugins) |
+| Hosting | Vercel |
+| Assets | Self-hosted Manrope and DM Sans fonts; Devicon and Simple Icons logos; WebP images and H.264 video |
+
+## How this was built
+
+This site was built with [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant, which wrote most of the code. My role was directing it: I decided what the site should include and how it should look, supplied the content and assets, reviewed and tested the results, and deployed it.
+
+What's mine:
+
+- **The work it showcases.** RideOut, Slash Hero, SentryDrive, Signify, and the other projects are my own; the screenshots, trailers, and descriptions come from them and from my resume.
+- **Direction and decisions.** Which projects to feature, what to change, and what to keep.
+- **Review and deployment.** Testing changes on desktop and mobile, setting up Vercel and the GitHub token, and publishing the site.
+
+## Setup instructions
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) 22.12 or newer (includes npm)
+- Git
+
+### Run locally
 
 ```bash
+git clone https://github.com/LeeSinHanma/portfolio-web.git
+cd portfolio-web
 npm ci
 npm run dev
 ```
 
-Open the Local URL printed by Vite.
+Open the local URL Vite prints (usually http://localhost:5173).
+
+### Other commands
 
 ```bash
-npm run lint
-npm run build
-npm run preview
+npm run lint      # check code with ESLint
+npm run build     # production build into dist/
+npm run preview   # serve the production build locally
 ```
 
-The production site is generated in `dist/`. This is a JavaScript project; no separate TypeScript check or unit-test command is configured.
+### Environment variables (optional)
 
-## What is included
+Copy `.env.example` to `.env.local` and fill in what you need. The site runs without any of them.
 
-- Responsive single-page navigation with section tracking, a mobile menu, and a skip link.
-- An interactive 3D phone showing the published RideOut app: drag to turn, switch between original navigation and ride-summary screens, or use the turn and pause controls.
-- A static phone-and-screenshot fallback for reduced motion, data saving, unavailable WebGL 2, or a failed 3D scene. The main portfolio does not depend on the scene loading.
-- All six resume projects, five working category filters, and accessible project-detail dialogs.
-- RideOut previews extracted from the supplied recordings and a silent 24-second recording that plays only on request.
-- Resume-derived about, grouped skills, employment, education, and CompTIA A+ certification.
-- All toolkit groups expanded initially, with locally hosted technology icons and skill-name tooltips on hover, focus, or tap.
-- A downloadable PDF, email copying with truthful success/failure feedback, email/telephone links, GitHub, and LinkedIn.
-- Local fonts, a favicon, social-preview artwork, SEO metadata, and a basic no-JavaScript content fallback.
+| Variable | Purpose |
+| --- | --- |
+| `GITHUB_TOKEN` | Raises the GitHub API rate limit from 60 to 5,000 requests per hour for the "Latest on GitHub" section. Create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) with **Public repositories** read-only access and no extra permissions. It is used only on the server. **Never** prefix it with `VITE_`, which would expose it in the browser bundle. |
+| `SITE_URL` | Your public origin (for example `https://example.com`), used for the canonical URL and absolute social-preview image URLs. On Vercel, the production URL is detected automatically. |
 
-## Content and architecture
+`.env.local` is ignored by git. `npm run dev` and `npm run preview` serve `/api/github` locally through a small Vite plugin, so you don't need the Vercel CLI to test it.
+
+### Deploy to Vercel
+
+1. Push the repository to GitHub and import it at [vercel.com/new](https://vercel.com/new). `vercel.json` already sets the Vite preset, `npm run build`, and the `dist` output directory.
+2. Optionally add `GITHUB_TOKEN` under **Project → Settings → Environment Variables** (Production and Preview).
+3. Deploy. Vercel picks up `api/github.js` as a serverless function automatically. Each later push to `main` redeploys the site.
+
+To check the deployment, open `/api/github` on the live site. It should return a JSON list of repositories.
+
+## Screenshots
+
+| Selected work | Latest on GitHub |
+| --- | --- |
+| ![Project cards for RideOut and Slash Hero with category filters](docs/screenshots/desktop-work.webp) | ![Repository cards loaded live from the GitHub API](docs/screenshots/desktop-github.webp) |
+
+| Toolkit | Project dialog |
+| --- | --- |
+| ![Toolkit groups with technology logos](docs/screenshots/desktop-toolkit.webp) | ![Slash Hero project details dialog](docs/screenshots/desktop-dialog.webp) |
+
+| Mobile: hero | Mobile: project card |
+| --- | --- |
+| <img src="docs/screenshots/mobile-hero.webp" width="300" alt="Mobile hero section"> | <img src="docs/screenshots/mobile-work.webp" width="300" alt="Mobile Slash Hero project card"> |
+
+## Project structure
 
 | File | Responsibility |
 | --- | --- |
-| `src/data/portfolio.js` | Resume-derived profile, projects, contributions, links, skills, employment, education, and certification. Start here when editing content. |
-| `src/App.jsx` | Page composition, about, toolkit, journey, and contact sections. |
-| `src/components/Navigation.jsx` | Desktop/mobile navigation and active-section tracking. |
-| `src/components/HeroShowcase.jsx` | Lazy loading, WebGL/motion checks, static fallback, scene controls, and error boundary. |
-| `src/components/PhoneCanvas.jsx` | Geometry, lighting, pointer response, camera controls, and demand rendering when paused/offscreen. |
-| `src/components/Projects.jsx` | Project filtering and selection. |
-| `src/components/ProjectVisual.jsx` | Real RideOut screenshots and explicitly labeled conceptual illustrations for SentryDrive/Signify. |
-| `src/components/ProjectDialog.jsx` | Project contributions, available external links, optional video, and keyboard/focus handling. |
-| `src/components/Icon.jsx` | Consistent inline SVG icons. |
-| `src/components/SkillIcon.jsx` | Accessible technology-icon tiles, touch/focus/hover tooltips, and image fallback. |
+| `src/data/portfolio.js` | Profile, projects, contributions, links, skills, employment, education, and certification. **Start here when editing content.** |
 | `src/data/skillIcons.js` | Skill-to-logo/symbol mappings. |
-| `src/index.css` | Design tokens, layouts, responsive styles, interactions, and reduced-motion rules. |
-| `index.html` | Page title, description, Open Graph/Twitter metadata, and no-JavaScript fallback. |
-| `vite.config.js` | Vite, optimized-public-asset copying, and production URL metadata. |
+| `src/App.jsx` | Page composition: hero, about, toolkit, journey, and contact sections. |
+| `src/components/Navigation.jsx` | Desktop/mobile navigation and active-section tracking. |
+| `src/components/HeroShowcase.jsx` | Lazy loading, WebGL/motion checks, static fallback, scene controls, and error boundary for the 3D phone. |
+| `src/components/PhoneCanvas.jsx` | 3D phone geometry, lighting, pointer response, and on-demand rendering. |
+| `src/components/Projects.jsx` | Project filtering and selection. |
+| `src/components/ProjectVisual.jsx` | Project card artwork: real RideOut and Slash Hero screenshots, and labelled conceptual illustrations for SentryDrive and Signify. |
+| `src/components/ProjectDialog.jsx` | Project details dialog with contributions, links, optional video, and focus handling. |
+| `src/components/GitHubRepos.jsx` | "Latest on GitHub" cards, loading placeholders, and error fallback. |
+| `src/hooks/useGitHubRepos.js` | Fetches `/api/github`, cancelling the request on unmount. |
+| `api/github.js` | Vercel serverless function: fetches public, non-fork, non-archived repositories and caches them on the CDN for an hour. |
+| `src/components/Icon.jsx`, `SkillIcon.jsx` | Inline SVG icons and accessible skill tiles with tooltips. |
+| `src/index.css` | Design tokens, layouts, responsive rules, interactions, and reduced-motion rules. |
+| `index.html` | Title, description, Open Graph/Twitter metadata, and no-JavaScript fallback. |
+| `vite.config.js` | Vite plugins: public-asset copying, production URL metadata, and local `/api/github`. |
 | `vercel.json` | Vercel framework, build command, and output directory. |
 
-There is no router dependency: section navigation uses native anchors, and project details use native modal dialogs. These details are not separate indexable project pages.
+Change the colour palette through the CSS variables at the top of `src/index.css`. When changing your name or introduction, also update the metadata and no-JavaScript fallback in `index.html` and the social-preview artwork (`public/og-image.svg` / `.png`).
 
-Change the palette through the CSS variables at the top of `src/index.css`. Edit page-specific editorial copy in `src/App.jsx`. When changing your identity or introduction, also update the static metadata, no-JavaScript fallback in `index.html`, and the social-preview artwork.
+## Assets and credits
 
-The same stylesheet defines a readable type scale: `--text-base` (1rem) for body copy, `--text-sm` (0.875rem) for controls and tags, and `--text-xs` (0.75rem) for supporting labels. Responsive layouts wrap content rather than shrinking these sizes on phones.
-
-## Assets
-
-- `public/media/`: optimized WebP project images and the approximately 737 KB RideOut clip.
-- `public/documents/Kenny-Dael-Asan-Resume.pdf`: the downloadable copy of the supplied resume.
-- `public/ride-out-assets/`: the original user-supplied assets. These remain available in development and are intentionally excluded from production output by the Vite plugin. Do not point portfolio content at this source folder; put web-ready derivatives in `public/media/`.
+- `public/media/`: WebP project images, the RideOut launch trailer (about 2.4 MB), and the Slash Hero launch trailer (about 1.6 MB). Videos load only when played. Slash Hero media comes from its store listing and trailer only, because several of the game's third-party art packs don't allow redistributing their files on their own.
+- `public/documents/Kenny-Dael-Asan-Resume.pdf`: the downloadable resume.
+- `public/ride-out-assets/`: original source assets, available in development but excluded from production builds. Put web-ready versions in `public/media/` instead.
 - `public/fonts/`: self-hosted Manrope and DM Sans, with their SIL Open Font License files.
-- `public/icons/`: selected Devicon and Simple Icons SVG logos, upstream attribution, and licenses.
-- `public/og-image.svg`: editable social-card source. `public/og-image.png` is the exported 1200 × 630 image used by metadata.
+- `public/icons/`: Devicon (MIT) and Simple Icons (CC0) logos. See `public/icons/README.md` for attribution.
 
-The current production output is approximately 2.4 MB. The Three.js scene is a separate lazy-loaded chunk (approximately 269 KB compressed). Vite emits its normal large-chunk advisory for this optional scene; it is not a build failure. Reduced-motion and data-saving visitors do not download the scene chunk. Initial page rendering does not wait for 3D or video.
-
-## Deploy to Vercel
-
-The project follows the [Vercel Vite deployment workflow](https://vercel.com/docs/frameworks/frontend/vite).
-
-1. Push the project to your Git provider and import it into Vercel, or deploy from your authenticated Vercel CLI.
-2. Use the **Vite** framework preset, **`npm run build`** build command, and **`dist`** output directory. `vercel.json` supplies these settings.
-3. Deploy. No API credentials, backend, or contact-service configuration is needed.
-4. Optionally attach your custom domain in Vercel.
-
-For CLI deployment from this folder, run `npx vercel` to sign in/link the project and create a preview. Run `npx vercel --prod` when ready to publish to production. `.vercelignore` excludes local tooling and original media from CLI uploads; optimized assets and the public resume copy are included.
-
-With system environment variables enabled, the build reads Vercel’s [`VERCEL_PROJECT_PRODUCTION_URL`](https://vercel.com/docs/environment-variables/system-environment-variables#vercel_project_production_url) to emit absolute social-image URLs, a canonical URL, and `og:url`. To select a preferred domain explicitly, set **`SITE_URL`** to that full public origin, including `https://`, and rebuild. This setting contains no secret. For local testing, copy `.env.example` to `.env.local` and fill in `SITE_URL` if desired; ordinary local development requires no environment file.
-
-This checkout has been prepared and tested locally; a live Vercel deployment has not been created.
-
-## Optional content to add later
-
-The portfolio is functional with the supplied material. Useful additions are real screenshots/videos for SentryDrive and Signify, project-specific public repository URLs, any available dates for the undated academic projects/certification, and a portrait if wanted. Those details have not been invented. Missing project links are omitted from the interface.
-
-Contact uses working mail, copy, and telephone actions. There is no form or simulated message submission. GitHub links are direct links; the site does not fetch live GitHub statistics.
+The Three.js scene is a separate lazy-loaded chunk (about 269 KB compressed), so Vite shows a large-chunk advisory during builds. That's expected, not an error. Visitors who prefer reduced motion or save data never download it.
 
 ## Verification
 
-See `docs/verification.md` for the checks performed and their limitations. The temporary browser QA packages are separate from this project's dependencies.
+See `docs/verification.md` for earlier accessibility and browser checks and their limitations.

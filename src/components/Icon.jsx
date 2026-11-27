@@ -99,6 +99,21 @@ export default function Icon({ name = 'arrow', size = 20, ...props }) {
         <path d="M8 5h6a5 5 0 0 1 0 10h-4a5 5 0 0 0-5 5m5-1 2-4-4-2" />
       </>
     ),
+    film: (
+      <>
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4" />
+      </>
+    ),
+    sliders: (
+      <>
+        <path d="M4 6h10m4 0h2M4 12h4m4 0h8M4 18h12" />
+        <circle cx="16" cy="6" r="2" />
+        <circle cx="10" cy="12" r="2" />
+        <circle cx="18" cy="18" r="2" />
+      </>
+    ),
+    audio: <path d="M3 12h2l2-5 3 12 3-15 3 12 2-4h3" />,
   }
   return (
     <svg

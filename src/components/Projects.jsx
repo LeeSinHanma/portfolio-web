@@ -3,7 +3,8 @@ import { projects } from '../data/portfolio'
 import Icon from './Icon'
 import ProjectVisual from './ProjectVisual'
 import ProjectDialog from './ProjectDialog'
-const filters = ['All work', 'Mobile', 'Web', 'AI & vision', 'Desktop']
+import GitHubRepos from './GitHubRepos'
+const filters = ['All work', 'Mobile', 'Games', 'Web', 'AI & vision', 'Desktop']
 export default function Projects() {
   const [filter, setFilter] = useState('All work')
   const [selected, setSelected] = useState(null)
@@ -41,7 +42,9 @@ export default function Projects() {
             onClick={() => setFilter(item)}
           >
             {item}
-            {item === 'All work' && <span>06</span>}
+            {item === 'All work' && (
+              <span>{String(projects.length).padStart(2, '0')}</span>
+            )}
           </button>
         ))}
       </div>
@@ -52,7 +55,7 @@ export default function Projects() {
         {featured.map((project) => (
           <article
             key={project.id}
-            className={`project-card ${project.id === 'rideout' ? 'project-card-featured' : ''}`}
+            className={`project-card ${project.spotlight ? 'project-card-featured' : ''}`}
           >
             <button
               className="visual-button"
@@ -126,6 +129,7 @@ export default function Projects() {
           ))}
         </div>
       )}
+      <GitHubRepos />
       {selected && (
         <ProjectDialog
           key={selected.id}
