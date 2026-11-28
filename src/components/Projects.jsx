@@ -19,7 +19,7 @@ export default function Projects() {
       className="work-section section shell"
       aria-labelledby="work-title"
     >
-      <div className="section-heading">
+      <div className="section-heading" data-reveal>
         <div>
           <p className="eyebrow">
             <span>01 /</span> SELECTED WORK
@@ -56,6 +56,7 @@ export default function Projects() {
           <article
             key={project.id}
             className={`project-card ${project.spotlight ? 'project-card-featured' : ''}`}
+            data-reveal
           >
             <button
               className="visual-button"
@@ -72,7 +73,14 @@ export default function Projects() {
                 <span>
                   {project.number} / {project.category}
                 </span>
-                <span>{project.year}</span>
+                <span>
+                  {project.showcased && (
+                    <a className="showcase-link" href={`#${project.id}`}>
+                      Featured above ↑
+                    </a>
+                  )}
+                  {project.year}
+                </span>
               </div>
               <div className="project-title-row">
                 <h3>
@@ -104,16 +112,18 @@ export default function Projects() {
       </div>
       {additional.length > 0 && (
         <div className="additional-work">
-          <div className="additional-heading">
+          <div className="additional-heading" data-reveal>
             <span className="eyebrow">ALSO ON MY WORKBENCH</span>
             <span className="mono">
               {String(additional.length).padStart(2, '0')} PROJECTS
             </span>
           </div>
-          {additional.map((project) => (
+          {additional.map((project, index) => (
             <button
               key={project.id}
               className="additional-project"
+              data-reveal
+              style={{ '--reveal-delay': `${index * 60}ms` }}
               onClick={() => setSelected(project)}
             >
               <span className="mono project-number">{project.number}</span>

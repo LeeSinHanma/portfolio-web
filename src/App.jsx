@@ -8,9 +8,10 @@ import {
 } from './data/portfolio'
 import Icon from './components/Icon'
 import Navigation from './components/Navigation'
-import HeroShowcase from './components/HeroShowcase'
 import Projects from './components/Projects'
 import SkillIcon from './components/SkillIcon'
+import Story from './components/Story'
+import useScrollMotion from './hooks/useScrollMotion'
 
 function Contact() {
   const [copyState, setCopyState] = useState('idle')
@@ -34,7 +35,7 @@ function Contact() {
       aria-labelledby="contact-title"
     >
       <div className="shell">
-        <div className="contact-top">
+        <div className="contact-top" data-reveal>
           <p className="eyebrow">
             <span>05 /</span> THE NEXT CONNECTION
           </p>
@@ -43,7 +44,7 @@ function Contact() {
             {profile.location}
           </span>
         </div>
-        <div className="contact-main">
+        <div className="contact-main" data-reveal>
           <h2 id="contact-title">
             Have something
             <br />
@@ -57,11 +58,16 @@ function Contact() {
             <Icon size={60} />
           </a>
         </div>
-        <p className="contact-intro">
-          A role, a collaboration, or an interesting problem.
-          <br />
-          I’d love to hear about it.
-        </p>
+        <div className="contact-intro-row" data-reveal>
+          <p className="contact-intro">
+            A role, a collaboration, or an interesting problem.
+            <br />
+            I’d love to hear about it.
+          </p>
+          <a className="button button-primary" href={`mailto:${profile.email}`}>
+            Email Kenny <Icon size={17} />
+          </a>
+        </div>
         <div className="contact-bottom">
           <div className="email-wrap">
             <a className="email-link" href={`mailto:${profile.email}`}>
@@ -106,6 +112,7 @@ function Contact() {
 }
 
 export default function App() {
+  useScrollMotion()
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -113,53 +120,7 @@ export default function App() {
       </a>
       <Navigation />
       <main id="main-content">
-        <section id="home" className="hero shell" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="hero-eyebrow eyebrow">
-              <span className="live-dot" /> SOFTWARE ENGINEER · PHILIPPINES
-            </p>
-            <h1 id="hero-title">
-              Ideas into
-              <br />
-              <em>working</em>
-              <br />
-              software<span className="accent">.</span>
-            </h1>
-            <div className="hero-introduction">
-              <span className="intro-line" aria-hidden="true" />
-              <div>
-                <p className="hero-name">Hi, I’m {profile.name}.</p>
-                <p>{profile.introduction}</p>
-              </div>
-            </div>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#work">
-                Explore my work <Icon name="down" size={17} />
-              </a>
-              <a className="button button-quiet" href={profile.resume} download>
-                Resume <Icon name="download" size={17} />
-              </a>
-            </div>
-          </div>
-          <HeroShowcase />
-          <div className="hero-footer mono">
-            <span>{profile.specialty.toUpperCase()}</span>
-            <a href="#work">
-              SCROLL TO DISCOVER <Icon name="down" size={14} />
-            </a>
-            <span>PORTFOLIO — 2026</span>
-          </div>
-        </section>
-        <div className="discipline-strip" aria-label="Development disciplines">
-          <div className="shell">
-            <span>From the interface to the infrastructure.</span>
-            <div>
-              <span>WEB DEVELOPMENT</span>
-              <span>MOBILE APPLICATIONS</span>
-              <span>COMPUTER VISION</span>
-            </div>
-          </div>
-        </div>
+        <Story />
         <Projects />
         <section
           id="about"
@@ -167,7 +128,7 @@ export default function App() {
           aria-labelledby="about-title"
         >
           <div className="shell about-layout">
-            <div className="about-heading">
+            <div className="about-heading" data-reveal>
               <p className="eyebrow">
                 <span>02 /</span> THE PERSON BEHIND THE CODE
               </p>
@@ -183,7 +144,11 @@ export default function App() {
                 <span className="mono">ALWAYS A WORK IN PROGRESS.</span>
               </div>
             </div>
-            <div className="about-copy">
+            <div
+              className="about-copy"
+              data-reveal
+              style={{ '--reveal-delay': '120ms' }}
+            >
               <p className="about-lead">{profile.about}</p>
               <p>{profile.approach}</p>
               <p>{profile.background}</p>
@@ -212,7 +177,7 @@ export default function App() {
           className="toolkit-section section shell"
           aria-labelledby="toolkit-title"
         >
-          <div className="section-heading">
+          <div className="section-heading" data-reveal>
             <div>
               <p className="eyebrow">
                 <span>03 /</span> TOOLS OF THE TRADE
@@ -222,14 +187,19 @@ export default function App() {
               </h2>
             </div>
             <p>
-              Different challenges.{' '}
-              <br />
+              Different challenges. <br />
               The right tools for the job.
             </p>
           </div>
           <div className="skills-list">
-            {skillGroups.map((group) => (
-              <details className="skill-group" key={group.name} open>
+            {skillGroups.map((group, index) => (
+              <details
+                className="skill-group"
+                key={group.name}
+                open
+                data-reveal
+                style={{ '--reveal-delay': `${index * 70}ms` }}
+              >
                 <summary>
                   <span className="skill-icon">
                     <Icon name={group.icon} size={22} />
@@ -262,7 +232,7 @@ export default function App() {
           aria-labelledby="journey-title"
         >
           <div className="shell">
-            <div className="section-heading">
+            <div className="section-heading" data-reveal>
               <div>
                 <p className="eyebrow">
                   <span>04 /</span> THE PATH SO FAR
@@ -279,14 +249,18 @@ export default function App() {
             </div>
             <div className="journey-layout">
               <div>
-                <h3 className="journey-subtitle">
-                  Professional experience <span className="mono">01—03</span>
-                </h3>
+                <div className="journey-subtitle">
+                  <h3>Professional experience</h3>
+                  <span className="mono">01–03</span>
+                </div>
                 <div className="timeline">
                   {experience.map((job, i) => (
                     <article
                       key={`${job.company}-${job.role}`}
                       className="timeline-item"
+                      data-reveal
+                      data-scrub
+                      style={{ '--reveal-delay': `${i * 90}ms` }}
                     >
                       <span
                         className={`timeline-dot ${i === 0 ? 'current' : ''}`}
@@ -303,16 +277,26 @@ export default function App() {
                 </div>
               </div>
               <div className="education-column">
-                <h3 className="journey-subtitle">Education & certification</h3>
+                <div className="journey-subtitle">
+                  <h3>Education & certification</h3>
+                </div>
                 {education.map((item) => (
-                  <article className="education-card" key={item.school}>
+                  <article
+                    className="education-card"
+                    key={item.school}
+                    data-reveal
+                  >
                     <p className="mono">{item.date}</p>
                     <h4>{item.course}</h4>
                     <p>{item.school}</p>
                   </article>
                 ))}
                 {certifications.map((item) => (
-                  <article className="certification-card" key={item}>
+                  <article
+                    className="certification-card"
+                    key={item}
+                    data-reveal
+                  >
                     <Icon name="check" size={22} />
                     <div>
                       <span className="eyebrow">CERTIFICATION</span>
@@ -337,7 +321,7 @@ export default function App() {
           © {new Date().getFullYear()} {profile.name}
         </span>
         <span className="footer-credit">
-          Thoughtfully built with React & Three.js
+          Thoughtfully built with React & WebGL
         </span>
         <a className="back-top" href="#home">
           Back to top <Icon name="arrow" size={15} />

@@ -20,6 +20,9 @@ coverage/
 .aws/
 .codex/
 
+# Claude Code local config (skill symlinks into .agents/, local settings)
+.claude/
+
 # Logs
 *.log
 
@@ -35,3 +38,10 @@ Desktop.ini
 *.swp
 *.swo
 *~
+
+# tasteskill checker output
+.taste-skill/
+shots/
+
+# Third-party taste skill (about 40 MB); reinstall it from skills-lock.json
+.agents/skills/design-taste-frontend/

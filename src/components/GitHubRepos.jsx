@@ -28,10 +28,8 @@ export default function GitHubRepos() {
 
   return (
     <div className="github-work">
-      <div className="additional-heading">
-        <span className="eyebrow">
-          LATEST ON GITHUB
-        </span>
+      <div className="additional-heading" data-reveal>
+        <span className="eyebrow">LATEST ON GITHUB</span>
         <span className="mono">
           {status === 'ready'
             ? `${String(repos.length).padStart(2, '0')} PUBLIC REPOS`
@@ -50,7 +48,7 @@ export default function GitHubRepos() {
       {status === 'ready' && shown.length > 0 && (
         <ul className="repo-grid">
           {shown.map((repo) => (
-            <li key={repo.id}>
+            <li key={repo.id} data-reveal>
               <a
                 className="repo-card"
                 href={repo.url}
