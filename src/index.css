@@ -22,6 +22,8 @@
   --surface: #1b1d17;
   --text: #eeeee6;
   --muted: #a0a397;
+  --body: #bcbfb3;
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --accent: #d6e9a3;
   --line: #32352b;
   --text-xs: 0.75rem;
@@ -222,11 +224,21 @@ em {
 
 /* Navigation */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 20;
   background: #121310f5;
   backdrop-filter: blur(16px);
+  transition:
+    translate 0.4s var(--ease-enter),
+    opacity 0.3s;
+}
+/* Over the hero the screen holds only its line; the bar slides in on scroll. */
+.site-header.is-tucked:not(:focus-within) {
+  translate: 0 -100%;
+  opacity: 0;
 }
 .nav-wrap {
   height: 96px;
@@ -286,328 +298,15 @@ em {
   display: none;
 }
 
-/* Hero: a typographic introduction paired with a 3D preview of a published project. */
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px 60px;
-  padding-top: 65px;
-}
-.hero-copy {
-  position: relative;
-  z-index: 1;
-}
-.hero-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 30px;
-}
-.hero-eyebrow .live-dot {
-  margin-right: 0;
-}
-h1 {
-  font-size: clamp(4.7rem, 7.8vw, 7rem);
-  line-height: 0.98;
-  letter-spacing: -0.07em;
-  animation: type-enter 0.8s ease-out both;
-}
-h1 em {
-  font-size: 1.06em;
-  line-height: 0.98;
-  letter-spacing: -0.055em;
-  color: #e1e2d4;
-}
-.hero-introduction {
-  display: flex;
-  gap: 17px;
-  max-width: 390px;
-  margin: 35px 0 28px;
-}
-.intro-line {
-  width: 26px;
-  height: 1px;
-  background: #757f5c;
-  flex-shrink: 0;
-  margin-top: 12px;
-}
-.hero-introduction p {
-  color: var(--muted);
-  font-size: var(--text-base);
-  line-height: 1.8;
-}
-.hero-introduction .hero-name {
-  color: var(--text);
-  font-weight: 500;
-  margin-bottom: 6px;
-}
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-left: 43px;
-  flex-wrap: wrap;
-}
-.hero-art {
-  margin-top: 34px;
-  min-width: 0;
-  position: relative;
-  align-self: start;
-}
-.scene-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: var(--text-xs);
-  color: #989d8b;
-  flex-wrap: wrap;
-  line-height: 1.6;
-}
-.tiny-cross {
-  display: inline-block;
-  margin-right: 7px;
-  font-size: 20px;
-  color: var(--accent);
-  line-height: 0;
-}
-.showcase-stage {
-  height: 410px;
-  position: relative;
-  margin: 14px -20px 0;
-}
-.showcase-stage canvas {
-  touch-action: pan-y !important;
-}
-.scene-grid {
-  position: absolute;
-  inset: 25px 20px 10px;
-  background-image:
-    linear-gradient(#939f6d0b 1px, transparent 1px),
-    linear-gradient(90deg, #939f6d0b 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse, black 20%, transparent 70%);
-}
-.scene-coordinate {
-  position: absolute;
-  left: 20px;
-  bottom: 18px;
-  color: #919781;
-  font-size: var(--text-xs);
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-.scene-orbit-label {
-  position: absolute;
-  right: 16px;
-  bottom: 27px;
-  color: #919781;
-  font-size: var(--text-xs);
-  writing-mode: vertical-rl;
-}
-.static-phone {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.fallback-device {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  height: 86%;
-  aspect-ratio: 1.68 / 3.62;
-  padding: 14px 5px;
-  border: 2px solid #747d65;
-  border-radius: 18px;
-  background: #151911;
-  box-shadow: 16px 24px 45px #0005;
-  transform: translate(-50%, -50%) perspective(900px) rotateY(-12deg)
-    rotateZ(-5deg);
-}
-.fallback-device img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 9px;
-}
-.fallback-speaker {
-  position: absolute;
-  width: 20%;
-  height: 3px;
-  left: 40%;
-  top: 6px;
-  background: #070905;
-  border-radius: 5px;
-}
-.showcase-project {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 24px 0 4px;
-  flex-wrap: wrap;
-}
-.showcase-project > img {
-  object-fit: contain;
-  flex-shrink: 0;
-}
-.showcase-project h2 {
-  font-size: 23px;
-  letter-spacing: -0.05em;
-}
-.showcase-project p {
-  font-size: var(--text-sm);
-  color: var(--muted);
-  margin-top: 4px;
-}
-.showcase-published {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-left: auto;
-  color: var(--accent);
-  font:
-    var(--text-xs) 'Courier New',
-    monospace;
-}
-.showcase-published .live-dot {
-  width: 4px;
-  height: 4px;
-}
-.showcase-store-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 16px;
-  min-height: 32px;
-  color: var(--accent);
-  font-size: var(--text-sm);
-}
-.showcase-store-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-.scene-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 0 11px;
-  border-top: 1px solid var(--line);
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.scene-modes {
-  display: flex;
-  gap: 4px;
-  flex-wrap: wrap;
-}
-.scene-modes button {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 10px 12px;
-  min-height: 44px;
-  font-size: var(--text-sm);
-  color: var(--muted);
-  border: 1px solid transparent;
-  border-radius: 30px;
-}
-.scene-modes button[aria-pressed='true'] {
-  color: var(--text);
-  border-color: #454b38;
-  background: #20251a;
-}
-.mode-dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #75796b;
-}
-[aria-pressed='true'] .mode-dot {
-  background: var(--accent);
-}
-.scene-actions {
-  display: flex;
-  gap: 7px;
-}
-.scene-actions .icon-button {
-  width: 44px;
-  height: 44px;
-}
-.scene-caption {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #a1a792;
-  gap: 10px;
-  flex-wrap: wrap;
-  line-height: 1.6;
-}
-.scene-caption > span:first-child {
-  font-size: var(--text-sm);
-}
-.scene-caption .mono {
-  font-size: var(--text-xs);
-}
-.hero-footer {
-  grid-column: 1 / -1;
-  border-top: 1px solid var(--line);
-  padding: 25px 0;
-  margin-top: 25px;
-  display: flex;
-  justify-content: space-between;
-  color: #a1a597;
-  font-size: var(--text-xs);
-  flex-wrap: wrap;
-  gap: 16px 24px;
-  line-height: 1.6;
-}
-.hero-footer a {
-  display: flex;
-  gap: 13px;
-  align-items: center;
-}
-.hero-footer a:hover {
-  color: var(--accent);
-}
-.discipline-strip {
-  border-block: 1px solid var(--line);
-  background: #1b1e16;
-}
-.discipline-strip > div {
-  min-height: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  flex-wrap: wrap;
-  padding-block: 20px;
-}
-.discipline-strip > div > span {
-  color: #b2b8a5;
-  font-size: var(--text-sm);
-}
-.discipline-strip > div > div {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  font:
-    var(--text-xs) 'Courier New',
-    monospace;
-  letter-spacing: 0.08em;
-  flex-wrap: wrap;
-  justify-content: center;
-  line-height: 1.6;
-}
-.discipline-strip > div > div > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-}
-.discipline-strip > div > div > span + span::before {
-  content: '✳';
-  font-size: 18px;
-  color: var(--accent);
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Project collection */
@@ -712,6 +411,17 @@ h1 em {
 .project-info {
   padding: 23px 0 0;
 }
+/* Wide cards: the illustration fills the full height of the row. */
+@media (min-width: 761px) {
+  .project-card-featured .visual-button {
+    display: flex;
+    min-height: 100%;
+  }
+  .project-card-featured .project-visual {
+    height: auto;
+    min-height: 340px;
+  }
+}
 .project-card-featured .project-info {
   padding: 42px 36px 30px;
   display: flex;
@@ -732,6 +442,15 @@ h1 em {
   margin-bottom: 15px;
   flex-wrap: wrap;
   line-height: 1.6;
+}
+.showcase-link {
+  margin-right: 14px;
+  color: var(--accent, #c6e26b);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.showcase-link:hover {
+  opacity: 0.75;
 }
 .project-title-row {
   display: flex;
@@ -782,7 +501,7 @@ h1 em {
   font-size: 40px;
 }
 .project-info > p {
-  color: var(--muted);
+  color: var(--body);
   font-size: var(--text-base);
   margin: 17px 0 20px;
   max-width: 490px;
@@ -867,21 +586,17 @@ h1 em {
   background: #262b25;
 }
 .phone-back {
-  left: 24%;
-  top: 160px;
-  transform: rotate(-13deg);
+  left: 22%;
+  top: 150px;
   width: 162px;
 }
 .phone-front {
-  left: 48%;
-  top: 105px;
-  transform: rotate(10deg);
+  left: 50%;
+  top: 95px;
 }
-.visual-button:hover .phone-front {
-  transform: rotate(5deg) translateY(-7px);
-}
+.visual-button:hover .phone-front,
 .visual-button:hover .phone-back {
-  transform: rotate(-8deg) translateY(-3px);
+  transform: translateY(-2px);
 }
 .rideout-note {
   display: inline-flex;
@@ -909,7 +624,6 @@ h1 em {
   width: 63px;
   height: 63px;
   object-fit: contain;
-  transform: rotate(-9deg);
 }
 .rideout-route {
   position: absolute;
@@ -983,10 +697,15 @@ h1 em {
 }
 .visual-corner {
   position: absolute;
-  top: 30px;
-  right: 22px;
+  top: 22px;
+  right: 18px;
+  z-index: 2;
+  padding: 10px 6px;
   writing-mode: vertical-rl;
   font-size: var(--text-xs);
+  background: #f3f6e4;
+  color: #253021;
+  border-radius: 3px;
 }
 .sentry-visual {
   background: #202b26;
@@ -1497,7 +1216,7 @@ h1 em {
 }
 .timeline-description {
   font-size: var(--text-base);
-  color: var(--muted);
+  color: var(--body);
   margin-top: 14px;
   max-width: 470px;
 }
@@ -1570,7 +1289,7 @@ h1 em {
   margin-top: 40px;
 }
 .contact-main h2 {
-  font-size: clamp(4rem, 7.7vw, 7.25rem);
+  font-size: clamp(3.25rem, 5.8vw, 5.5rem);
   line-height: 1.04;
   letter-spacing: -0.065em;
 }
@@ -1595,7 +1314,7 @@ h1 em {
 .contact-circle:hover {
   background: var(--accent);
   color: var(--bg);
-  transform: rotate(45deg);
+  transform: translateY(-2px);
 }
 .contact-intro {
   color: var(--muted);
@@ -1790,68 +1509,77 @@ h1 em {
   padding: 20px;
   border: 1px solid var(--line);
 }
-@keyframes type-enter {
+/* Scroll reveals: each block rises into place once, the first time it is seen.
+   Only while script has set .motion-ready, so the page reads whole without it. */
+.motion-ready [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+}
+.motion-ready [data-reveal].is-revealed {
+  animation: reveal-up 0.75s var(--ease-enter) var(--reveal-delay, 0ms) backwards;
+}
+.keyboard-nav [data-reveal]:not(.is-revealed) {
+  opacity: 1;
+}
+.keyboard-nav [data-reveal],
+[data-reveal].is-instant {
+  animation: none !important;
+}
+@keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    translate: 0 28px;
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    translate: 0 0;
   }
 }
 
-@media (min-width: 1500px) {
-  .hero {
-    padding-top: 78px;
-  }
-  h1 {
-    font-size: 118px;
-  }
-  .showcase-stage {
-    height: 440px;
-  }
+/* The experience line fills with the accent as each role scrolls past. */
+.timeline-item {
+  --progress: 0;
 }
+.motion-ready .timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--accent);
+  transform: scaleY(var(--progress));
+  transform-origin: top;
+}
+
+.journey-subtitle h3 {
+  font-size: inherit;
+  letter-spacing: normal;
+}
+.visual-button:focus-visible {
+  outline: none;
+}
+/* The visual's layered artwork would cover an outline, so the ring sits on top. */
+.visual-button:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  z-index: 5;
+  border: 2px solid var(--accent);
+  box-shadow: inset 0 0 0 2px #121310;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.contact-intro-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 1100px) {
   .shell {
     width: calc(100% - 72px);
-  }
-  .hero {
-    gap: 22px 25px;
-    padding-top: 50px;
-  }
-  h1 {
-    font-size: clamp(4.4rem, 8.5vw, 6rem);
-  }
-  .hero-introduction {
-    max-width: 340px;
-  }
-  .showcase-stage {
-    height: 360px;
-    margin-inline: -15px;
-  }
-  .scene-meta > span:last-child {
-    display: none;
-  }
-  .scene-caption .mono {
-    font-size: var(--text-xs);
-  }
-  .scene-modes button {
-    padding-inline: 9px;
-  }
-  .scene-actions {
-    gap: 5px;
-  }
-  .scene-actions .icon-button {
-    width: 44px;
-    height: 44px;
-  }
-  .discipline-strip > div > div {
-    gap: 18px;
-    font-size: var(--text-xs);
-  }
-  .discipline-strip > div > span {
-    font-size: var(--text-xs);
   }
   .project-card-featured {
     grid-template-columns: 1.3fr 1fr;
@@ -1948,86 +1676,11 @@ h1 em {
   .section {
     padding-block: 75px;
   }
-  .hero {
-    padding-top: 42px;
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .hero-eyebrow {
-    margin-bottom: 23px;
-    font-size: var(--text-xs);
-  }
-  h1 {
-    font-size: clamp(3.6rem, 15.3vw, 6.6rem);
-    letter-spacing: -0.065em;
-  }
-  .hero-introduction {
-    max-width: 390px;
-    margin-block: 27px 23px;
-    gap: 14px;
-  }
-  .hero-introduction p {
-    font-size: var(--text-base);
-  }
-  .hero-actions {
-    margin-left: 0;
-    gap: 10px;
-  }
   .button {
     min-height: 48px;
     padding: 13px 18px;
     font-size: var(--text-sm);
     gap: 22px;
-  }
-  .hero-art {
-    margin-top: 50px;
-  }
-  .scene-meta > span:last-child {
-    display: inline;
-  }
-  .showcase-stage {
-    height: 340px;
-    margin-top: 7px;
-  }
-  .scene-controls {
-    padding-top: 12px;
-  }
-  .scene-modes {
-    gap: 8px;
-  }
-  .scene-modes button {
-    padding-inline: 14px;
-  }
-  .scene-caption .mono {
-    font-size: var(--text-xs);
-  }
-  .hero-footer {
-    margin-top: 32px;
-    padding-block: 23px;
-    font-size: var(--text-xs);
-    gap: 15px;
-  }
-  .hero-footer > span:first-child {
-    flex-basis: 100%;
-  }
-  .hero-footer > span:last-child {
-    display: none;
-  }
-  .hero-footer a {
-    gap: 7px;
-  }
-  .discipline-strip > div {
-    min-height: 70px;
-    flex-direction: column;
-    gap: 12px;
-    padding-block: 16px;
-  }
-  .discipline-strip > div > span {
-    font-size: var(--text-xs);
-  }
-  .discipline-strip > div > div {
-    font-size: var(--text-xs);
-    gap: 14px;
   }
   h2 {
     font-size: clamp(2rem, 7.2vw, 3rem);
@@ -2354,28 +2007,6 @@ h1 em {
   .nav-name span {
     display: none;
   }
-  .hero-actions {
-    margin-left: 0;
-  }
-  .scene-meta > span:last-child {
-    display: none;
-  }
-  .showcase-stage {
-    height: 290px;
-  }
-  .scene-modes {
-    gap: 1px;
-  }
-  .scene-modes button {
-    padding-inline: 9px;
-  }
-  .scene-caption .mono {
-    font-size: var(--text-xs);
-  }
-  .discipline-strip > div > div {
-    gap: 10px;
-    font-size: var(--text-xs);
-  }
   .rideout-visual,
   .slashhero-visual {
     height: 480px;
@@ -2407,3 +2038,761 @@ h1 em {
     transition: none !important;
   }
 }
+
+/* ───────── The story: hero, bridge, RideOut, Slash Hero ─────────
+   A fixed WebGL backdrop (WarpBackground) changes colour and warps per
+   [data-scene]; text takes --story-ink so it reads on every palette. */
+.story {
+  --story-ink: #f1f1e9;
+  --story-ground: #0d0f0b;
+  --hero-out: 0;
+  position: relative;
+  color: var(--story-ink);
+  isolation: isolate;
+  /* The sticky backdrop's negative margin would let it ride one screen past
+     the story; clip keeps it inside without breaking sticky. */
+  overflow: clip;
+}
+.story-backdrop {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  z-index: -1;
+  background: var(--story-ground);
+}
+.story-backdrop canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.story-flat .story-backdrop canvas {
+  display: none;
+}
+
+.story-hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+}
+/* The prompt to scroll: arrives after the signature, leaves as soon as the
+   page moves. A dot runs down the line, like something falling into place. */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(22px, 5vh, 48px);
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  color: var(--story-ink, #f1f1e9);
+  text-decoration: none;
+  white-space: nowrap;
+  /* Fades as soon as the page moves. The arrival animation sits on the
+     children, so it cannot override this opacity. */
+  opacity: max(0, 1 - var(--hero-out) * 5);
+}
+.scroll-cue > span {
+  animation: fade-up 0.8s var(--ease-enter) 1.7s both;
+}
+.scroll-cue-label {
+  font:
+    500 var(--text-xs) / 1 'Courier New',
+    monospace;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+.scroll-cue:hover .scroll-cue-label,
+.scroll-cue:focus-visible .scroll-cue-label {
+  opacity: 1;
+}
+.scroll-cue-track {
+  position: relative;
+  width: 1px;
+  height: 54px;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.scroll-cue-track > span {
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 5px;
+  height: 16px;
+  border-radius: 3px;
+  background: var(--accent);
+  animation: scroll-cue-drop 1.8s cubic-bezier(0.65, 0, 0.35, 1) 2.2s infinite;
+  translate: 0 -100%;
+}
+@keyframes scroll-cue-drop {
+  0% {
+    translate: 0 -100%;
+  }
+  60%,
+  100% {
+    translate: 0 340%;
+  }
+}
+.story-bridge {
+  scroll-margin-top: 0;
+}
+.story-hero-inner {
+  translate: 0 calc(var(--hero-out) * -80px);
+  opacity: calc(1 - var(--hero-out) * 1.2);
+}
+.story-hero h1 {
+  max-width: 13.5ch;
+  font-size: clamp(3.1rem, 8vw, 8.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  font-weight: 500;
+}
+.rise {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.2em 0.04em 0.12em 0;
+  margin: -0.2em 0 -0.12em;
+  vertical-align: top;
+}
+.rise > span {
+  display: inline-block;
+  animation: word-rise 0.9s var(--ease-enter) both;
+}
+.rise-accent {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+.story-signature {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: clamp(28px, 5vh, 56px);
+  font:
+    400 clamp(1.1rem, 1.8vw, 1.5rem) / 1.3 Georgia,
+    'Times New Roman',
+    serif;
+  font-style: italic;
+}
+.signature-line {
+  width: 56px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  animation: draw-line 0.8s var(--ease-enter) 0.95s both;
+}
+.signature-name {
+  animation: fade-up 0.7s var(--ease-enter) 1.15s both;
+}
+@keyframes word-rise {
+  from {
+    transform: translateY(110%) rotate(4deg);
+  }
+  to {
+    transform: translateY(0) rotate(0);
+  }
+}
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.story-bridge {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+}
+.story-bridge h2 {
+  max-width: 16ch;
+  font-size: clamp(2.6rem, 6.4vw, 6.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+}
+.lit-accent {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+.motion-ready .lit-word {
+  transition:
+    opacity 0.35s linear,
+    color 0.35s linear;
+}
+.motion-ready .lit-word:not(.is-lit) {
+  opacity: 0.32;
+}
+.lit-accent.is-lit,
+html:not(.motion-ready) .lit-accent {
+  color: var(--accent);
+}
+
+.story-project {
+  min-height: 100svh;
+  padding-block: clamp(110px, 14vh, 150px) clamp(80px, 12vh, 130px);
+  display: grid;
+  align-items: center;
+}
+.story-project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 56px;
+  align-items: center;
+}
+.story-kicker {
+  letter-spacing: 0.13em;
+  opacity: 0.8;
+  margin-bottom: 22px;
+}
+.story-name {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.story-name img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+.story-name .slash-logo {
+  width: 110px;
+  height: auto;
+}
+.story-name h2 {
+  font-size: clamp(3rem, 6vw, 5.6rem);
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+.story-steps {
+  display: grid;
+  gap: 26px;
+  margin-top: 40px;
+  max-width: 520px;
+}
+.story-steps-row {
+  grid-template-columns: 1fr 1fr;
+  max-width: none;
+  margin-top: 0;
+  gap: 40px;
+}
+.story-step {
+  letter-spacing: 0.13em;
+  opacity: 0.75;
+  margin-bottom: 8px;
+}
+.story-steps p:not(.story-step) {
+  font-size: 1.0625rem;
+}
+.story-steps .story-lead {
+  font:
+    500 clamp(1.5rem, 2.3vw, 2rem) / 1.25 Manrope,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.story-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.story-stack li {
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--story-ink) 30%, transparent);
+  border-radius: 30px;
+  font-size: var(--text-sm);
+}
+.story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: 34px;
+}
+.story-button {
+  background: var(--story-ink);
+  color: var(--story-ground);
+}
+.story-button:hover {
+  transform: translateY(-2px);
+}
+.story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+/* RideOut: the launch trailer in a phone frame, drifting gently with the scroll. */
+.story-phones {
+  --progress: 0.5;
+  position: relative;
+  display: grid;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.story-phone {
+  position: relative;
+  margin: 0;
+  border: 6px solid #10150c;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #10150c;
+  box-shadow: 0 30px 60px #1a2a0d40;
+  aspect-ratio: 480 / 1026;
+}
+.story-phone img,
+.story-phone video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px;
+}
+.phone-centre {
+  /* The trailer's own shape (720 x 1280), so the whole video shows. */
+  aspect-ratio: 9 / 16;
+  /* As large as the screen allows: up to 400px wide, never taller than the view. */
+  width: min(100%, 400px, calc((100svh - 150px) * 9 / 16));
+  translate: 0 calc((var(--progress) - 0.5) * 40px);
+  z-index: 1;
+}
+.phone-centre video {
+  object-fit: contain;
+  background: #10150c;
+}
+
+/* Slash Hero: the trailer wide, two portrait screens beside it. */
+.story-slash-head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 64px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+.story-slash-media {
+  --progress: 0.5;
+  display: grid;
+  grid-template-columns: 1.778fr 0.5625fr 0.5625fr;
+  gap: 16px;
+  align-items: center;
+}
+.slash-trailer {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px #00000080;
+}
+.slash-trailer video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.slash-shot {
+  width: 100%;
+  aspect-ratio: 480 / 853;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 30px 70px #00000080;
+}
+.shot-one {
+  translate: 0 calc((0.5 - var(--progress)) * 70px);
+}
+.shot-two {
+  translate: 0 calc((var(--progress) - 0.5) * 70px);
+}
+
+.loop-video {
+  /* Fills its frame exactly, so the video's size never depends on its own. */
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.loop-video video {
+  position: absolute;
+  inset: 0;
+}
+.loop-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0d0f0bcc;
+  color: #f1f1e9;
+  transition: background 0.15s;
+}
+.loop-toggle:hover {
+  background: #0d0f0b;
+}
+
+@media (max-width: 960px) {
+  .story-project-grid,
+  .story-slash-head {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .story-slash-head {
+    margin-bottom: 36px;
+  }
+}
+@media (max-width: 760px) {
+  .story-steps-row {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .story-slash-media {
+    grid-template-columns: 1fr 1fr;
+  }
+  .phone-centre {
+    width: min(100%, 360px);
+    translate: none;
+  }
+  .slash-trailer {
+    grid-column: 1 / -1;
+  }
+  .story-phone {
+    border-width: 4px;
+    border-radius: 20px;
+  }
+  .story-phone img,
+  .story-phone video {
+    border-radius: 16px;
+  }
+  .loop-toggle {
+    right: 6px;
+    bottom: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-hero-inner,
+  .phone-centre,
+  .shot-one,
+  .shot-two {
+    translate: none;
+    opacity: 1;
+  }
+}
+
+/* ───────── Slash Hero's entrance (SlashIntro) ─────────
+   The stage pins for 1.6 screens of scroll.
+   --slash  the blade crossing: a fast timed strike (.is-struck), not scrubbed
+   --open   the scroll pulling the two RideOut-coloured halves apart
+   --rim    the gold glow on the torn edges, strongest mid-tear
+   --emerge / --pop  the logo coming through (--pop overshoots, then settles)
+   .is-impact fires once as the blade lands: flash, shake, sparks. */
+@property --slash {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+.story-slashhero {
+  display: block;
+  padding-top: 0;
+}
+.story-slashhero > .shell {
+  padding-top: clamp(40px, 8vh, 90px);
+}
+.slash-intro {
+  --slash: 0;
+  --open: 0;
+  --rim: 0;
+  --emerge: 0;
+  --pop: 0;
+  --cover: 0;
+  height: 260svh;
+  transition: --slash 0.21s cubic-bezier(0.7, 0, 0.84, 0);
+}
+.slash-intro.is-struck {
+  --slash: 1;
+}
+.slash-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.slash-emerge {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  opacity: var(--emerge);
+  transform: scale(calc(0.55 + 0.45 * var(--pop)));
+  filter: blur(calc((1 - var(--emerge)) * 18px))
+    drop-shadow(0 0 calc(var(--emerge) * 40px) #ffcf3f55);
+}
+.slash-emerge img {
+  width: clamp(240px, 36vw, 500px);
+  height: auto;
+}
+.slash-emerge p {
+  color: #ffcf3f;
+  letter-spacing: calc(0.6em - var(--emerge) * 0.3em);
+  font-size: clamp(0.75rem, 1.1vw, 0.95rem);
+}
+.slash-shaker {
+  position: absolute;
+  inset: 0;
+}
+/* The rim wrapper carries the glow: a filter on the clipped half itself
+   would be cut off by its own clip-path. */
+.slash-rim {
+  position: absolute;
+  inset: 0;
+  /* Zero until the tear starts, so the seam never shows before the strike. */
+  filter: drop-shadow(0 0 calc(var(--rim) * 18px) #ffd95a)
+    drop-shadow(0 0 calc(var(--rim) * 4px) #fff6c9);
+}
+.slash-rim-top {
+  transform: translate(calc(var(--open) * -6vw), calc(var(--open) * -64vh))
+    rotate(calc(var(--open) * -4deg));
+}
+.slash-rim-bottom {
+  transform: translate(calc(var(--open) * 6vw), calc(var(--open) * 64vh))
+    rotate(calc(var(--open) * 4deg));
+}
+.slash-half {
+  position: absolute;
+  /* Wider than the screen, so the sideways pull never shows an edge. */
+  inset: -4px -10vw;
+  background:
+    radial-gradient(circle at 25% 30%, #e6efc4, transparent 55%),
+    linear-gradient(160deg, #d6e6a4, #c5d98b);
+  opacity: var(--cover);
+}
+.slash-half-top {
+  clip-path: polygon(0 0, 100% 0, 100% calc(42% + 1px), 0 calc(58% + 1px));
+}
+.slash-half-bottom {
+  clip-path: polygon(0 calc(58% - 1px), 100% calc(42% - 1px), 100% 100%, 0 100%);
+}
+/* The blade: drawn left to right by the wrapper's clip, blazing. */
+.slash-cut {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: inset(0 calc((1 - var(--slash)) * 100%) 0 0);
+  filter: drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 14px #ffcf3f)
+    drop-shadow(0 0 40px #ff9f1acc);
+  opacity: calc(1 - var(--open) * 3);
+}
+.slash-cut > span {
+  --t: calc(2px + var(--open) * 16px);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #ffe58a, #ffffff 40%, #ffffff 70%, #ffd23f);
+  clip-path: polygon(
+    0 calc(58% - var(--t) * 0.4),
+    100% calc(42% - var(--t)),
+    100% calc(42% + var(--t)),
+    0 calc(58% + var(--t) * 0.4)
+  );
+}
+.is-impact .slash-cut > span {
+  animation: slash-flare 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* The burning point at the blade's leading edge. */
+.slash-tip {
+  position: absolute;
+  left: calc(var(--slash) * 100%);
+  top: calc(58% - var(--slash) * 16%);
+  width: 220px;
+  height: 90px;
+  translate: -50% -50%;
+  rotate: -6deg;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    #ffffff,
+    #fff3b0 25%,
+    #ffcf3f88 50%,
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+.is-struck .slash-tip {
+  opacity: calc(1 - var(--open) * 4);
+}
+.slash-spark {
+  position: absolute;
+  left: var(--x);
+  top: calc(58% - var(--x) * 0.16);
+  width: 34px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #fff6c9, #ffcf3f);
+  box-shadow: 0 0 10px #ffcf3f;
+  opacity: 0;
+  pointer-events: none;
+}
+.is-impact .slash-spark {
+  animation: slash-spark 0.75s cubic-bezier(0.1, 0.9, 0.3, 1) var(--delay) both;
+}
+.slash-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 50%, #ffffff, transparent 70%),
+    linear-gradient(#fff3c4cc, #fff3c4cc);
+  mix-blend-mode: screen;
+}
+.is-impact .slash-flash {
+  animation: slash-flash 0.55s ease-out;
+}
+.is-impact .slash-shaker {
+  animation: slash-shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes slash-flash {
+  0% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes slash-shake {
+  0% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-18px, 10px) rotate(-0.6deg);
+  }
+  20% {
+    transform: translate(16px, -12px) rotate(0.5deg);
+  }
+  32% {
+    transform: translate(-12px, 8px) rotate(-0.3deg);
+  }
+  46% {
+    transform: translate(9px, -6px);
+  }
+  62% {
+    transform: translate(-5px, 3px);
+  }
+  80% {
+    transform: translate(2px, -1px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes slash-flare {
+  0% {
+    transform: scaleY(1);
+  }
+  25% {
+    transform: scaleY(5);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+@keyframes slash-spark {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--angle)) scaleX(1.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      rotate(var(--angle)) scaleX(0.2);
+  }
+}
+.slash-intro.is-still {
+  height: auto;
+}
+.slash-intro.is-still .slash-stage {
+  position: relative;
+}
+.slash-intro.is-still .slash-shaker,
+.slash-intro.is-still .slash-flash {
+  display: none;
+}
+.slash-intro.is-still .slash-emerge {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.slash-intro.is-still .slash-emerge p {
+  letter-spacing: 0.3em;
+}
+
+/* ───────── RideOut's entrance (RideIntro) ─────────
+   The stage pins for 1.6 screens of scroll; the canvas draws the road and
+   the riders from --ride (0 → 1), which also brings the tagline in and out. */
+.story-rideout {
+  display: block;
+  padding-top: 0;
+}
+.story-rideout > .shell {
+  padding-top: clamp(40px, 8vh, 90px);
+}
+.ride-intro {
+  --ride: 0;
+  height: 260svh;
+}
+.ride-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.ride-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ride-tagline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(110px, 17vh, 180px);
+  z-index: 1;
+  padding-inline: 24px;
+  text-align: center;
+  font:
+    500 clamp(2rem, 5vw, 4.6rem) / 1.02 Manrope,
+    sans-serif;
+  letter-spacing: -0.055em;
+  opacity: max(0, min(1, (var(--ride) - 0.02) * 7, (1 - var(--ride)) * 6));
+  translate: 0 calc(max(0, 0.16 - var(--ride)) * 160px);
+}
+.ride-intro.is-still {
+  height: auto;
+}
+.ride-intro.is-still .ride-stage {
+  position: relative;
+}
+.ride-intro.is-still .ride-tagline {
+  opacity: 1;
+  translate: none;
+}
+

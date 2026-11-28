@@ -2,18 +2,23 @@
 
 **Live website: [kennydael-portfolio.vercel.app](https://kennydael-portfolio.vercel.app)**
 
-A responsive single-page portfolio for Kenny Dael Asan, a software engineer and full-stack & mobile developer from Taguig City, Philippines. It presents seven projects, including the published Android app RideOut and the Godot game Slash Hero, alongside a skills toolkit, work history, education, and contact details. The hero features an interactive 3D phone running real RideOut screens, and a "Latest on GitHub" section loads public repositories live from the GitHub API.
+A responsive single-page portfolio for Kenny Dael Asan, a software engineer and full-stack & mobile developer from Taguig City, Philippines. It presents seven projects, including the published Android app RideOut and the Godot game Slash Hero, alongside a skills toolkit, work history, education, and contact details.
 
-![Desktop hero with the interactive 3D RideOut phone](docs/screenshots/desktop-hero.webp)
+The page opens as a scroll-driven story: one line, "From idea to a working system, that is what I do.", over a living WebGL background that changes colour and warps as you scroll. It then shows two ideas that became working software: RideOut, introduced by three riders coming up a road, and Slash Hero, revealed by a sword slash that splits the screen open. A "Latest on GitHub" section loads public repositories live from the GitHub API.
+
+![Desktop landing screen: "From idea to a working system, that is what I do."](docs/screenshots/desktop-hero.webp)
 
 ## Features
 
 - **Responsive layout** for desktop, tablet, and mobile (breakpoints at 1500, 1100, 960, 760, and 360 px), built with CSS Grid and Flexbox.
 - **Smooth navigation** between sections, with a sticky header that highlights the current section, a mobile menu, and a skip link.
-- **Interactive 3D phone** (React Three Fiber): drag to turn, switch between RideOut's navigation and ride-summary screens, or pause. Visitors who prefer reduced motion, save data, or lack WebGL 2 get a static fallback.
-- **Seven projects** with six category filters (Mobile, Games, Web, AI & vision, Desktop) and accessible detail dialogs with contributions, links, and launch trailers for RideOut and Slash Hero.
+- **Scroll story landing:** the headline rises in word by word, then a prompt invites the visitor to scroll. A domain-warped WebGL backdrop blends between a palette for each section and warps harder through each change. Browsers without WebGL get flat section colours.
+- **RideOut entrance:** a pinned, scroll-scrubbed canvas scene where three riders come up a road in formation and ride past, followed by the app's launch trailer.
+- **Slash Hero entrance:** a timed sword strike crosses the screen with a flash, screen shake, sparks, and a short vibration on supported phones. The two halves then tear apart as you scroll and the logo punches through.
+- **Scroll reveals:** sections and cards rise into place as they enter the view, and some elements follow the scrollbar both ways.
+- **Seven projects** with six category filters (All work, Mobile, Games, Web, AI & vision, Desktop). RideOut and Slash Hero link back to their story sections, and SentryDrive and Signify take the wide cards and accessible detail dialogs with contributions, links, and launch trailers for RideOut and Slash Hero.
 - **Live GitHub repositories:** the six most recently updated public repositories, fetched through a serverless function (`/api/github`) and cached on Vercel's CDN.
-- **Animations:** hover effects on cards and links, an animated hero headline, and loading placeholders. All motion is disabled for visitors who prefer reduced motion.
+- **Reduced motion:** visitors who prefer reduced motion get still versions of every scene, with nothing pinned, shaken, or flashing. Keyboard users never land on content that is still hidden.
 - **Toolkit** of six skill groups with locally hosted technology logos and tooltips on hover, focus, or tap.
 - **Contact:** downloadable resume, copy-email button, email/phone links, GitHub, and LinkedIn.
 - **Accessibility and SEO:** keyboard focus handling in dialogs, labelled controls, Open Graph metadata, social-preview image, and a no-JavaScript fallback.
@@ -24,7 +29,7 @@ A responsive single-page portfolio for Kenny Dael Asan, a software engineer and 
 | --- | --- |
 | Framework | React 19, JavaScript (ES modules) |
 | Build tool | Vite 8 |
-| 3D | Three.js, React Three Fiber, Drei |
+| Graphics | WebGL fragment shader (background), Canvas 2D (RideOut road scene), CSS clip-path and custom-property animation (Slash Hero) |
 | Styling | Hand-written CSS (custom properties, Grid, Flexbox, media queries); no CSS framework |
 | Data | GitHub REST API via a Vercel serverless function (`api/github.js`) |
 | Quality | ESLint (with React Hooks and React Refresh plugins) |
@@ -88,17 +93,21 @@ To check the deployment, open `/api/github` on the live site. It should return a
 
 ## Screenshots
 
+| RideOut entrance | Slash Hero entrance |
+| --- | --- |
+| ![Three RideOut riders coming up a road under the tagline "Different riders. One direction."](docs/screenshots/desktop-rideout.webp) | ![The Slash Hero logo after the slash splits the screen open](docs/screenshots/desktop-slashhero.webp) |
+
 | Selected work | Latest on GitHub |
 | --- | --- |
-| ![Project cards for RideOut and Slash Hero with category filters](docs/screenshots/desktop-work.webp) | ![Repository cards loaded live from the GitHub API](docs/screenshots/desktop-github.webp) |
+| ![RideOut and Slash Hero project cards with "Featured above" links](docs/screenshots/desktop-work.webp) | ![Repository cards loaded live from the GitHub API](docs/screenshots/desktop-github.webp) |
 
 | Toolkit | Project dialog |
 | --- | --- |
 | ![Toolkit groups with technology logos](docs/screenshots/desktop-toolkit.webp) | ![Slash Hero project details dialog](docs/screenshots/desktop-dialog.webp) |
 
-| Mobile: hero | Mobile: project card |
-| --- | --- |
-| <img src="docs/screenshots/mobile-hero.webp" width="300" alt="Mobile hero section"> | <img src="docs/screenshots/mobile-work.webp" width="300" alt="Mobile Slash Hero project card"> |
+| Mobile: landing | Mobile: RideOut entrance | Mobile: project card |
+| --- | --- | --- |
+| <img src="docs/screenshots/mobile-hero.webp" width="240" alt="Mobile landing screen with the scroll prompt"> | <img src="docs/screenshots/mobile-rideout.webp" width="240" alt="Mobile RideOut riders on the road"> | <img src="docs/screenshots/mobile-work.webp" width="240" alt="Mobile Slash Hero project card"> |
 
 ## Project structure
 
@@ -106,10 +115,12 @@ To check the deployment, open `/api/github` on the live site. It should return a
 | --- | --- |
 | `src/data/portfolio.js` | Profile, projects, contributions, links, skills, employment, education, and certification. **Start here when editing content.** |
 | `src/data/skillIcons.js` | Skill-to-logo/symbol mappings. |
-| `src/App.jsx` | Page composition: hero, about, toolkit, journey, and contact sections. |
-| `src/components/Navigation.jsx` | Desktop/mobile navigation and active-section tracking. |
-| `src/components/HeroShowcase.jsx` | Lazy loading, WebGL/motion checks, static fallback, scene controls, and error boundary for the 3D phone. |
-| `src/components/PhoneCanvas.jsx` | 3D phone geometry, lighting, pointer response, and on-demand rendering. |
+| `src/App.jsx` | Page composition: the story, work, about, toolkit, journey, and contact sections. |
+| `src/components/Story.jsx` | The scroll story: landing headline and scroll prompt, the bridge line, and the RideOut and Slash Hero sections, including the Slash Hero slash entrance. |
+| `src/components/WarpBackground.jsx` | WebGL warped-noise backdrop that blends between each section's palette and passes text colour to the page. |
+| `src/components/RideIntro.jsx` | RideOut's pinned canvas scene: the road and the three riders. |
+| `src/hooks/useScrollMotion.js` | Scroll reveals (`data-reveal`) and scroll-scrubbed progress (`data-scrub`), with keyboard and reduced-motion safeguards. |
+| `src/components/Navigation.jsx` | Desktop/mobile navigation and active-section tracking. The header stays hidden over the landing screen. |
 | `src/components/Projects.jsx` | Project filtering and selection. |
 | `src/components/ProjectVisual.jsx` | Project card artwork: real RideOut and Slash Hero screenshots, and labelled conceptual illustrations for SentryDrive and Signify. |
 | `src/components/ProjectDialog.jsx` | Project details dialog with contributions, links, optional video, and focus handling. |
@@ -126,13 +137,13 @@ Change the colour palette through the CSS variables at the top of `src/index.css
 
 ## Assets and credits
 
-- `public/media/`: WebP project images, the RideOut launch trailer (about 2.4 MB), and the Slash Hero launch trailer (about 1.6 MB). Videos load only when played. Slash Hero media comes from its store listing and trailer only, because several of the game's third-party art packs don't allow redistributing their files on their own.
+- `public/media/`: WebP project images, the three RideOut rider illustrations used on the road, the RideOut launch trailer (about 2.4 MB), and the Slash Hero launch trailer (about 1.6 MB). Videos load only when played. Slash Hero media comes from its store listing and trailer only, because several of the game's third-party art packs don't allow redistributing their files on their own.
 - `public/documents/Kenny-Dael-Asan-Resume.pdf`: the downloadable resume.
 - `public/ride-out-assets/`: original source assets, available in development but excluded from production builds. Put web-ready versions in `public/media/` instead.
 - `public/fonts/`: self-hosted Manrope and DM Sans, with their SIL Open Font License files.
 - `public/icons/`: Devicon (MIT) and Simple Icons (CC0) logos. See `public/icons/README.md` for attribution.
 
-The Three.js scene is a separate lazy-loaded chunk (about 269 KB compressed), so Vite shows a large-chunk advisory during builds. That's expected, not an error. Visitors who prefer reduced motion or save data never download it.
+The site no longer uses Three.js. All animation is a small WebGL shader, a 2D canvas, and CSS, so the whole JavaScript bundle is about 280 KB before compression.
 
 ## Verification
 

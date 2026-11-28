@@ -11,6 +11,18 @@ export default function Navigation() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
   const toggle = useRef(null)
+  // Over the hero the screen holds only its line; the bar arrives on scroll.
+  const [tucked, setTucked] = useState(true)
+  useEffect(() => {
+    const update = () => setTucked(window.scrollY < window.innerHeight * 0.6)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -44,7 +56,7 @@ export default function Navigation() {
     }
   }, [open])
   return (
-    <header className="site-header">
+    <header className={`site-header${tucked && !open ? ' is-tucked' : ''}`}>
       <div className="nav-wrap shell">
         <a
           className="brand"
