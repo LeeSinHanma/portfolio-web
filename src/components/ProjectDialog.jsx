@@ -2,7 +2,23 @@ import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon'
 export default function ProjectDialog({ project, onClose }) {
   const dialog = useRef(null)
-  const [videoError, setVideoError] = useState(false)
+  const [videoErrors, setVideoErrors] = useState([])
+  const media = project.media
+  // One showcase video, or several in order (SentryDrive has two).
+  const videos =
+    media?.videos ??
+    (media?.video
+      ? [
+          {
+            src: media.video,
+            poster: media.poster,
+            title: media.videoTitle,
+            note: media.videoNote,
+            label: media.videoLabel,
+            vertical: media.videoVertical,
+          },
+        ]
+      : [])
   useEffect(() => {
     const element = dialog.current
     const previousOverflow = document.body.style.overflow
@@ -86,13 +102,14 @@ export default function ProjectDialog({ project, onClose }) {
             <span key={item}>{item}</span>
           ))}
         </div>
-        {project.media?.video && (
+        {videos.map((video) => (
           <div
-            className={`project-demo ${project.media.videoVertical ? 'project-demo-vertical' : ''}`}
+            key={video.src}
+            className={`project-demo ${video.vertical ? 'project-demo-vertical' : ''}`}
           >
-            <h3>{project.media.videoTitle}</h3>
-            <p>{project.media.videoNote}</p>
-            {videoError ? (
+            <h3>{video.title}</h3>
+            <p>{video.note}</p>
+            {videoErrors.includes(video.src) ? (
               <p className="media-error" role="status">
                 The recording could not load.
                 {project.links.length > 0 &&
@@ -103,16 +120,18 @@ export default function ProjectDialog({ project, onClose }) {
                 controls
                 playsInline
                 preload="none"
-                poster={project.media.poster}
-                aria-label={project.media.videoLabel}
-                onError={() => setVideoError(true)}
+                poster={video.poster}
+                aria-label={video.label}
+                onError={() =>
+                  setVideoErrors((list) => [...list, video.src])
+                }
               >
-                <source src={project.media.video} type="video/mp4" />
+                <source src={video.src} type="video/mp4" />
                 Your browser does not support embedded video.
               </video>
             )}
           </div>
-        )}
+        ))}
         {project.links.length > 0 && (
           <div className="dialog-links">
             {project.links.map((link) => (

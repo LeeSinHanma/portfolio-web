@@ -80,82 +80,74 @@ export default function ProjectVisual({ project }) {
         <span className="visual-corner mono">GODOT / ANDROID</span>
       </div>
     )
+  if (project.id === 'tindahan')
+    return (
+      <div className="project-visual tindahan-visual">
+        <span className="tindahan-wordmark">Tindahan</span>
+        <figure className="desk-window desk-back">
+          <span className="desk-bar" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <img
+            src={project.media.inventory}
+            alt="Tindahan System inventory: products with barcodes, prices and stock, low-stock rows highlighted"
+            width="1440"
+            height="900"
+            loading="lazy"
+          />
+        </figure>
+        <figure className="desk-window desk-front">
+          <span className="desk-bar" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <img
+            src={project.media.checkout}
+            alt="Tindahan System point of sale after a sale: paid PHP 100.00, change PHP 30.00"
+            width="1440"
+            height="900"
+            loading="lazy"
+          />
+        </figure>
+        <span className="visual-corner mono">PYTHON / TKINTER</span>
+      </div>
+    )
   if (project.id === 'sentrydrive')
     return (
       <div className="project-visual sentry-visual">
-        <span className="visual-label mono">SENTRYDRIVE / SYSTEM STUDY</span>
-        <svg
-          className="eye-study"
-          viewBox="0 0 500 280"
-          fill="none"
-          aria-label="System illustration: eye-closure detection flowing into a web dashboard"
-          role="img"
-        >
-          <defs>
-            <pattern
-              id="vision-grid"
-              width="25"
-              height="25"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M25 0H0v25"
-                stroke="#667c74"
-                strokeWidth=".5"
-                opacity=".2"
-              />
-            </pattern>
-          </defs>
-          <rect width="500" height="280" fill="url(#vision-grid)" />
-          <path
-            d="M105 140Q250-18 395 140Q250 298 105 140Z"
-            stroke="#c2d7c7"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M105 140Q250 20 395 140Q250 260 105 140Z"
-            stroke="#c2d7c7"
-            opacity=".2"
-          />
-          <circle cx="250" cy="140" r="57" stroke="#c2d7c7" />
-          <circle
-            cx="250"
-            cy="140"
-            r="38"
-            stroke="#c2d7c7"
-            strokeDasharray="2 6"
-          />
-          <circle cx="250" cy="140" r="19" fill="#c2d7c7" />
-          <path
-            d="M155 90V65h25m140 0h25v25m0 100v25h-25m-140 0h-25v-25"
-            stroke="#c2d7c7"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M70 140h360M250 30v220"
-            stroke="#c2d7c7"
-            strokeDasharray="3 8"
-            opacity=".2"
-          />
-          {[
-            [105, 140],
-            [395, 140],
-            [250, 61],
-            [250, 219],
-          ].map(([cx, cy]) => (
-            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3" fill="#d6e4a3" />
-          ))}
-        </svg>
-        <div className="visual-flow mono">
-          <span>VISION</span>
-          <span>→</span>
-          <span>EVENTS</span>
-          <span>→</span>
-          <span>DASHBOARD</span>
-        </div>
-        <span className="illustration-label">
-          Conceptual system illustration
+        <span className="sentry-wordmark">
+          SentryDrive<span className="mono">WITH FATIGUESENSE</span>
         </span>
+        <figure className="desk-window sentry-fleet-window">
+          <span className="desk-bar" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <img
+            src={project.media.fleet}
+            alt="SentryDrive live fleet: Van 03 flagged drowsy, with an Acknowledge alert button"
+            width="1240"
+            height="812"
+            loading="lazy"
+          />
+        </figure>
+        <figure className="sentry-alert-panel">
+          <img
+            src={project.media.alert}
+            alt="FatigueSense on the driver's phone: Drowsiness detected, status Alert, driver's face censored"
+            width="816"
+            height="818"
+            loading="lazy"
+          />
+        </figure>
+        <div className="rideout-note sentry-note">
+          <span className="live-dot" /> ONE DRIVER’S PHONE. THE WHOLE FLEET.
+        </div>
+        <span className="visual-corner mono">KOTLIN → REACT</span>
       </div>
     )
   const points = [

@@ -2,9 +2,9 @@
 
 **Live website: [kennydael-portfolio.vercel.app](https://kennydael-portfolio.vercel.app)**
 
-A responsive single-page portfolio for Kenny Dael Asan, a software engineer and full-stack & mobile developer from Taguig City, Philippines. It presents seven projects, including the published Android app RideOut and the Godot game Slash Hero, alongside a skills toolkit, work history, education, and contact details.
+A responsive single-page portfolio for Kenny Dael Asan, a software engineer and full-stack & mobile developer from Taguig City, Philippines. It presents seven projects, including the published Android app RideOut, the Godot game Slash Hero, and the open-source point-of-sale app Tindahan System, alongside a skills toolkit, work history, education, and contact details.
 
-The page opens as a scroll-driven story: one line, "From idea to a working system, that is what I do.", over a living WebGL background that changes colour and warps as you scroll. It then shows two ideas that became working software: RideOut, introduced by three riders coming up a road, and Slash Hero, revealed by a sword slash that splits the screen open. A "Latest on GitHub" section loads public repositories live from the GitHub API.
+The page opens as a scroll-driven story: one line, "From idea to a working system, that is what I do.", over a living WebGL background that changes colour and warps as you scroll. It then shows four ideas that became working software: RideOut, introduced by three riders coming up a road; Slash Hero, revealed by a sword slash that splits the screen open; and Tindahan System, where a sari-sari store's paper notebook is written out, struck through, and replaced by the real app; and SentryDrive, where heavy eyelids close over the screen, a drowsiness alarm goes off in the dark, and they snap open on the fleet dashboard. A "Latest on GitHub" section loads public repositories live from the GitHub API.
 
 ![Desktop landing screen: "From idea to a working system, that is what I do."](docs/screenshots/desktop-hero.webp)
 
@@ -15,8 +15,10 @@ The page opens as a scroll-driven story: one line, "From idea to a working syste
 - **Scroll story landing:** the headline rises in word by word, then a prompt invites the visitor to scroll. A domain-warped WebGL backdrop blends between a palette for each section and warps harder through each change. Browsers without WebGL get flat section colours.
 - **RideOut entrance:** a pinned, scroll-scrubbed canvas scene where three riders come up a road in formation and ride past, followed by the app's launch trailer.
 - **Slash Hero entrance:** a timed sword strike crosses the screen with a flash, screen shake, sparks, and a short vibration on supported phones. The two halves then tear apart as you scroll and the logo punches through.
+- **Tindahan System entrance:** a pinned, scroll-scrubbed notebook page. A store's handwritten lista of debts fills in line by line, a red pen strikes every line, then the app's real Overview screen rises over it and the question gives way to "The store notebook, finally retired." The launch trailer follows.
+- **SentryDrive entrance:** a pinned, scroll-scrubbed blink. Two eyelids droop and close over the whole screen, the FatigueSense drowsiness alert pulses through them, then they snap open on SentryDrive's live fleet screen. Two showcase videos follow: FatigueSense in the vehicle, then SentryDrive across the fleet.
 - **Scroll reveals:** sections and cards rise into place as they enter the view, and some elements follow the scrollbar both ways.
-- **Seven projects** with six category filters (All work, Mobile, Games, Web, AI & vision, Desktop). RideOut and Slash Hero link back to their story sections, and SentryDrive and Signify take the wide cards and accessible detail dialogs with contributions, links, and launch trailers for RideOut and Slash Hero.
+- **Seven projects** with six category filters (All work, Mobile, Games, Web, AI & vision, Desktop). RideOut, Slash Hero, Tindahan System, and SentryDrive link back to their story sections; Tindahan System, SentryDrive, and Signify take the wide cards. Accessible detail dialogs list contributions and links, with launch trailers for RideOut, Slash Hero, and Tindahan System, and both showcase videos for SentryDrive.
 - **Live GitHub repositories:** the six most recently updated public repositories, fetched through a serverless function (`/api/github`) and cached on Vercel's CDN.
 - **Reduced motion:** visitors who prefer reduced motion get still versions of every scene, with nothing pinned, shaken, or flashing. Keyboard users never land on content that is still hidden.
 - **Toolkit** of six skill groups with locally hosted technology logos and tooltips on hover, focus, or tap.
@@ -29,12 +31,12 @@ The page opens as a scroll-driven story: one line, "From idea to a working syste
 | --- | --- |
 | Framework | React 19, JavaScript (ES modules) |
 | Build tool | Vite 8 |
-| Graphics | WebGL fragment shader (background), Canvas 2D (RideOut road scene), CSS clip-path and custom-property animation (Slash Hero) |
+| Graphics | WebGL fragment shader (background), Canvas 2D (RideOut road scene), CSS clip-path and custom-property animation (Slash Hero, Tindahan System, SentryDrive) |
 | Styling | Hand-written CSS (custom properties, Grid, Flexbox, media queries); no CSS framework |
 | Data | GitHub REST API via a Vercel serverless function (`api/github.js`) |
 | Quality | ESLint (with React Hooks and React Refresh plugins) |
 | Hosting | Vercel |
-| Assets | Self-hosted Manrope and DM Sans fonts; Devicon and Simple Icons logos; WebP images and H.264 video |
+| Assets | Self-hosted Manrope, DM Sans, and Fantasque Sans (handwriting) fonts; Devicon and Simple Icons logos; WebP images and H.264 video |
 
 ## How this was built
 
@@ -42,7 +44,7 @@ This site was built with [Claude Code](https://claude.com/claude-code), Anthropi
 
 What's mine:
 
-- **The work it showcases.** RideOut, Slash Hero, SentryDrive, Signify, and the other projects are my own; the screenshots, trailers, and descriptions come from them and from my resume.
+- **The work it showcases.** RideOut, Slash Hero, Tindahan System, SentryDrive, Signify, and the other projects are my own; the screenshots, trailers, and descriptions come from them and from my resume.
 - **Direction and decisions.** Which projects to feature, what to change, and what to keep.
 - **Review and deployment.** Testing changes on desktop and mobile, setting up Vercel and the GitHub token, and publishing the site.
 
@@ -97,6 +99,10 @@ To check the deployment, open `/api/github` on the live site. It should return a
 | --- | --- |
 | ![Three RideOut riders coming up a road under the tagline "Different riders. One direction."](docs/screenshots/desktop-rideout.webp) | ![The Slash Hero logo after the slash splits the screen open](docs/screenshots/desktop-slashhero.webp) |
 
+| Tindahan System entrance | Tindahan System card |
+| --- | --- |
+| ![A handwritten store lista with every line struck through in red, beside "Still keeping the store's lista in a notebook?"](docs/screenshots/desktop-tindahan.webp) | ![Tindahan System work card with the inventory and point-of-sale screens](docs/screenshots/desktop-tindahan-card.webp) |
+
 | Selected work | Latest on GitHub |
 | --- | --- |
 | ![RideOut and Slash Hero project cards with "Featured above" links](docs/screenshots/desktop-work.webp) | ![Repository cards loaded live from the GitHub API](docs/screenshots/desktop-github.webp) |
@@ -116,13 +122,14 @@ To check the deployment, open `/api/github` on the live site. It should return a
 | `src/data/portfolio.js` | Profile, projects, contributions, links, skills, employment, education, and certification. **Start here when editing content.** |
 | `src/data/skillIcons.js` | Skill-to-logo/symbol mappings. |
 | `src/App.jsx` | Page composition: the story, work, about, toolkit, journey, and contact sections. |
-| `src/components/Story.jsx` | The scroll story: landing headline and scroll prompt, the bridge line, and the RideOut and Slash Hero sections, including the Slash Hero slash entrance. |
+| `src/components/Story.jsx` | The scroll story: landing headline and scroll prompt, the bridge line, and the RideOut, Slash Hero, and Tindahan System sections, including the Slash Hero slash entrance. |
 | `src/components/WarpBackground.jsx` | WebGL warped-noise backdrop that blends between each section's palette and passes text colour to the page. |
 | `src/components/RideIntro.jsx` | RideOut's pinned canvas scene: the road and the three riders. |
+| `src/components/ListaIntro.jsx` | Tindahan System's pinned notebook scene: the lista written, struck through, and replaced by the app. |
 | `src/hooks/useScrollMotion.js` | Scroll reveals (`data-reveal`) and scroll-scrubbed progress (`data-scrub`), with keyboard and reduced-motion safeguards. |
 | `src/components/Navigation.jsx` | Desktop/mobile navigation and active-section tracking. The header stays hidden over the landing screen. |
 | `src/components/Projects.jsx` | Project filtering and selection. |
-| `src/components/ProjectVisual.jsx` | Project card artwork: real RideOut and Slash Hero screenshots, and labelled conceptual illustrations for SentryDrive and Signify. |
+| `src/components/ProjectVisual.jsx` | Project card artwork: real RideOut, Slash Hero, and Tindahan System screenshots, and labelled conceptual illustrations for SentryDrive and Signify. |
 | `src/components/ProjectDialog.jsx` | Project details dialog with contributions, links, optional video, and focus handling. |
 | `src/components/GitHubRepos.jsx` | "Latest on GitHub" cards, loading placeholders, and error fallback. |
 | `src/hooks/useGitHubRepos.js` | Fetches `/api/github`, cancelling the request on unmount. |
@@ -137,10 +144,10 @@ Change the colour palette through the CSS variables at the top of `src/index.css
 
 ## Assets and credits
 
-- `public/media/`: WebP project images, the three RideOut rider illustrations used on the road, the RideOut launch trailer (about 2.4 MB), and the Slash Hero launch trailer (about 1.6 MB). Videos load only when played. Slash Hero media comes from its store listing and trailer only, because several of the game's third-party art packs don't allow redistributing their files on their own.
+- `public/media/`: WebP project images, the three RideOut rider illustrations used on the road, the RideOut launch trailer (about 2.4 MB), the Slash Hero launch trailer (about 1.6 MB), and the Tindahan System launch trailer (about 2.5 MB, 1280 × 720). Videos load only when played. Tindahan System screens and its trailer come from the app running on a demo store; every product, customer, and amount is fictional. Slash Hero media comes from its store listing and trailer only, because several of the game's third-party art packs don't allow redistributing their files on their own.
 - `public/documents/Kenny-Dael-Asan-Resume.pdf`: the downloadable resume.
 - `public/ride-out-assets/`: original source assets, available in development but excluded from production builds. Put web-ready versions in `public/media/` instead.
-- `public/fonts/`: self-hosted Manrope and DM Sans, with their SIL Open Font License files.
+- `public/fonts/`: self-hosted Manrope, DM Sans, and a Latin subset of Fantasque Sans Italic (the handwriting on the Tindahan notebook), with their SIL Open Font License files.
 - `public/icons/`: Devicon (MIT) and Simple Icons (CC0) logos. See `public/icons/README.md` for attribution.
 
 The site no longer uses Three.js. All animation is a small WebGL shader, a 2D canvas, and CSS, so the whole JavaScript bundle is about 280 KB before compression.

@@ -1,11 +1,16 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { projects } from '../data/portfolio'
+import BlinkIntro from './BlinkIntro'
 import Icon from './Icon'
+import ListaIntro from './ListaIntro'
 import RideIntro from './RideIntro'
 import WarpBackground from './WarpBackground'
 
 const rideout = projects.find((project) => project.id === 'rideout')
 const slashhero = projects.find((project) => project.id === 'slashhero')
+const tindahan = projects.find((project) => project.id === 'tindahan')
+const sentry = projects.find((project) => project.id === 'sentrydrive')
+const [fatigueVideo, sentryVideo] = sentry.media.videos
 
 // Words that rise one after another out of their own masks.
 function RisingWords({ text, accent = [], delay = 0, step = 70 }) {
@@ -427,6 +432,163 @@ export default function Story() {
           </div>
           <ul className="story-stack" data-reveal aria-label="Built with">
             {slashhero.stack.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section
+        id="tindahan"
+        className="story-project story-tindahan"
+        data-scene="tindahan"
+        aria-labelledby="tindahan-title"
+      >
+        <ListaIntro
+          overview={tindahan.media.overview}
+          tagline={tindahan.tagline}
+        />
+        <div className="shell story-project-grid">
+          <div className="story-copy">
+            <p className="story-kicker mono" data-reveal>
+              03 / DESKTOP APP · FREE &amp; OPEN SOURCE
+            </p>
+            <div className="story-name" data-reveal>
+              <h2 id="tindahan-title">{tindahan.name}</h2>
+            </div>
+            <div className="story-steps">
+              <div data-reveal style={{ '--reveal-delay': '80ms' }}>
+                <p className="story-step mono">THE IDEA</p>
+                <p className="story-lead">
+                  Sari-sari stores still run on a paper notebook.
+                </p>
+              </div>
+              <div data-reveal style={{ '--reveal-delay': '160ms' }}>
+                <p className="story-step mono">THE WORKING SYSTEM</p>
+                <p>
+                  So I built a point of sale for the counter: barcode checkout
+                  that works out the change, stock that warns before it runs
+                  out, customer debts on record, and e-wallet cash-in fees that
+                  compute themselves.
+                </p>
+              </div>
+            </div>
+            <ul className="story-stack" data-reveal aria-label="Built with">
+              {tindahan.stack.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <div className="story-actions" data-reveal>
+              <a
+                className="button story-button"
+                href={tindahan.links[0].url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                View the code on GitHub <Icon size={16} />
+              </a>
+            </div>
+          </div>
+          <div className="story-desk" data-scrub>
+            <div className="desk-trailer">
+              {/* Starts at the reveal: the notebook hook was just scrolled through. */}
+              <LoopVideo
+                src={`${tindahan.media.video}#t=5`}
+                poster={tindahan.media.poster}
+                label={tindahan.media.videoLabel}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="sentrydrive"
+        className="story-project story-sentry"
+        data-scene="sentrydrive"
+        aria-labelledby="sentrydrive-title"
+      >
+        <BlinkIntro
+          alert={sentry.media.alert}
+          fleet={sentry.media.fleet}
+          tagline={sentry.tagline}
+        />
+        <div className="shell">
+          <div className="story-slash-head">
+            <div className="story-copy">
+              <p className="story-kicker mono" data-reveal>
+                04 / THESIS · ANDROID APP + FLEET WEB
+              </p>
+              <div className="story-name" data-reveal>
+                <h2 id="sentrydrive-title">{sentry.name}</h2>
+              </div>
+            </div>
+            <div className="story-steps story-steps-row">
+              <div data-reveal style={{ '--reveal-delay': '80ms' }}>
+                <p className="story-step mono">THE IDEA</p>
+                <p className="story-lead">
+                  A drowsy driver is the last to notice, and the fleet never
+                  finds out.
+                </p>
+              </div>
+              <div data-reveal style={{ '--reveal-delay': '160ms' }}>
+                <p className="story-step mono">THE WORKING SYSTEM</p>
+                <p>
+                  So our thesis team built both halves: FatigueSense warns the
+                  driver in the vehicle, and SentryDrive, the web extension I
+                  built, brings every driver’s alerts to one dispatch screen.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="sentry-beats">
+            <div className="sentry-beat">
+              <div className="sentry-beat-copy" data-reveal>
+                <p className="story-step mono">IN THE VEHICLE · FATIGUESENSE</p>
+                <h3>A small camera, the driver’s phone, and an alarm.</h3>
+                <p>
+                  An ESP32 camera feeds the Android app over local Wi-Fi. The
+                  app tracks eye closure and yawns, then warns on screen and
+                  sets off a buzzer and LED when fatigue sets in.
+                </p>
+                <p className="sentry-credit">
+                  Built by my thesis teammates in Kotlin. I led the technical
+                  planning.
+                </p>
+              </div>
+              <div className="sentry-screen" data-scrub>
+                <LoopVideo
+                  src={fatigueVideo.src}
+                  poster={fatigueVideo.poster}
+                  label={fatigueVideo.label}
+                />
+              </div>
+            </div>
+            <div className="sentry-beat sentry-beat-flip">
+              <div className="sentry-beat-copy" data-reveal>
+                <p className="story-step mono">ACROSS THE FLEET · SENTRYDRIVE</p>
+                <h3>Every phone, one dispatch screen.</h3>
+                <p>
+                  Each driver’s app reports to SentryDrive. Dispatchers watch
+                  the live fleet, acknowledge alerts, look back through
+                  detection history and export it, invite drivers, assign
+                  vehicles, and give staff their roles.
+                </p>
+                <p className="sentry-credit">
+                  Built by me, solo, in React and Firebase.
+                </p>
+              </div>
+              <div className="sentry-screen" data-scrub>
+                <LoopVideo
+                  src={sentryVideo.src}
+                  poster={sentryVideo.poster}
+                  label={sentryVideo.label}
+                />
+              </div>
+            </div>
+          </div>
+          <ul className="story-stack" data-reveal aria-label="Built with">
+            {sentry.stack.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>

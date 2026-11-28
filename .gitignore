@@ -20,6 +20,9 @@ coverage/
 .aws/
 .codex/
 
+# Claude Code local config (skill symlinks into .agents/, local settings)
+.claude/
+
 # Logs
 *.log
 

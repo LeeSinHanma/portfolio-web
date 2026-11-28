@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 
-// A full-screen backdrop behind the story (hero, bridge, RideOut, Slash Hero).
+// A full-screen backdrop behind the story (hero, bridge, RideOut, Slash Hero,
+// Tindahan System, SentryDrive).
 // A domain-warped noise field drifts slowly; as the page scrolls from one
 // [data-scene] section to the next its colours blend to that section's palette
 // and the field warps harder through the change, then settles.
@@ -11,6 +12,8 @@ const palettes = {
   bridge: { a: '#10170d', b: '#25351a', c: '#8fae3d', ink: '#f1f1e9' },
   rideout: { a: '#c4d88a', b: '#e5efc2', c: '#8fb24c', ink: '#18200f' },
   slashhero: { a: '#0a120a', b: '#1d3019', c: '#d9a521', ink: '#f6f1da' },
+  tindahan: { a: '#0b1324', b: '#16233f', c: '#2f63d8', ink: '#eef2fb' },
+  sentrydrive: { a: '#0a0b0e', b: '#181a20', c: '#e8641f', ink: '#f3f1ec' },
 }
 
 const vertex = `

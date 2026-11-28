@@ -5,6 +5,13 @@
   font-display: swap;
 }
 @font-face {
+  font-family: 'Fantasque Sans';
+  src: url('/fonts/fantasque-sans-italic-latin.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
   font-family: 'DM Sans';
   src: url('/fonts/dm-sans-latin.woff2') format('woff2');
   font-weight: 100 1000;
@@ -707,9 +714,6 @@ em {
   color: #253021;
   border-radius: 3px;
 }
-.sentry-visual {
-  background: #202b26;
-}
 .signify-visual {
   background: #282634;
 }
@@ -721,7 +725,6 @@ em {
   color: #c0c5bb;
   z-index: 1;
 }
-.eye-study,
 .hand-study {
   position: absolute;
   top: 42px;
@@ -730,7 +733,6 @@ em {
   height: 240px;
   transition: transform 0.5s;
 }
-.visual-button:hover .eye-study,
 .visual-button:hover .hand-study {
   transform: scale(1.04);
 }
@@ -1771,10 +1773,9 @@ em {
   .project-title-row h3 {
     font-size: 28px;
   }
-  .project-visual:not(.rideout-visual, .slashhero-visual) {
+  .project-visual:not(.rideout-visual, .slashhero-visual, .sentry-visual) {
     height: 320px;
   }
-  .eye-study,
   .hand-study {
     height: 220px;
     top: 42px;
@@ -2796,3 +2797,744 @@ html:not(.motion-ready) .lit-accent {
   translate: none;
 }
 
+
+/* ───────── Tindahan System ─────────
+   A desktop window frame shared by the work card, the entrance and the
+   trailer: a slim title bar over the app's real 1440 x 900 screens. */
+.desk-window {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f3f5fa;
+  box-shadow:
+    0 0 0 1px #0b13241f,
+    0 30px 70px #02061266;
+}
+.desk-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding-inline: 11px;
+  background: #e6eaf2;
+  color: #64748b;
+  font: 500 11px/1 'DM Sans', sans-serif;
+}
+.desk-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c3cad8;
+}
+.desk-bar b {
+  flex: 1;
+  margin-right: 39px;
+  text-align: center;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.desk-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Work card: the inventory behind, a finished sale in front. */
+.tindahan-visual {
+  background:
+    radial-gradient(circle at 78% 20%, #2f63d855, transparent 55%),
+    linear-gradient(160deg, #16233f, #0f1930 60%, #0b1324);
+  color: #eef2fb;
+}
+.tindahan-wordmark {
+  position: absolute;
+  left: 28px;
+  top: 24px;
+  z-index: 2;
+  font:
+    700 25px/1 Manrope,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+.tindahan-visual .desk-window {
+  position: absolute;
+  width: min(68%, 560px);
+  border-radius: 8px;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tindahan-visual .desk-bar {
+  height: 18px;
+  padding-inline: 8px;
+  gap: 4px;
+}
+.tindahan-visual .desk-bar i {
+  width: 6px;
+  height: 6px;
+}
+.desk-back {
+  left: 7%;
+  top: 76px;
+  opacity: 0.9;
+}
+.desk-front {
+  right: 64px;
+  bottom: 30px;
+}
+.visual-button:hover .desk-front {
+  transform: translateY(-4px);
+}
+.visual-button:hover .desk-back {
+  transform: translateY(-2px);
+}
+.tindahan-visual .visual-corner {
+  background: #eef2fb;
+  color: #16233f;
+}
+@media (max-width: 760px) {
+  .tindahan-visual {
+    height: 360px;
+  }
+  .tindahan-visual .desk-window {
+    width: 78%;
+  }
+  .desk-back {
+    left: 5%;
+    top: 64px;
+  }
+  .desk-front {
+    right: 5%;
+    bottom: 24px;
+  }
+}
+
+/* Story section: the trailer in its window, drifting gently with the scroll. */
+.story-tindahan {
+  display: block;
+  padding-top: 0;
+  position: relative;
+}
+.story-tindahan > .shell {
+  padding-top: clamp(40px, 8vh, 90px);
+}
+.story-desk {
+  --progress: 0.5;
+  translate: 0 calc((var(--progress) - 0.5) * 40px);
+}
+.desk-trailer {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f3f5fa;
+  box-shadow: 0 30px 70px #02061280;
+}
+.desk-trailer video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ───────── Tindahan System's entrance (ListaIntro) ─────────
+   The stage pins for 1.8 screens of scroll. Each line of the lista is
+   written in (--w), then struck (--s), from --lista alone; --swap brings
+   the app window up over the page and turns the question into the answer. */
+.lista-intro {
+  --lista: 0;
+  --swap: 0;
+  height: 280svh;
+}
+.lista-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.lista-lines {
+  display: grid;
+}
+.lista-line {
+  grid-area: 1 / 1;
+  font:
+    500 clamp(2rem, 4.2vw, 4rem) / 1.06 Manrope,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.lista-line > span {
+  display: block;
+}
+.lista-question > span {
+  opacity: clamp(0, calc(1 - var(--swap) * 2.2), 1);
+  transform: translateY(calc(var(--swap) * -40%));
+}
+.lista-answer > span {
+  opacity: clamp(0, calc(var(--swap) * 2.2 - 1.2), 1);
+  transform: translateY(calc((1 - var(--swap)) * 40%));
+}
+.lista-object {
+  position: relative;
+  width: min(100%, calc((100svh - 220px) * 1440 / 926));
+  aspect-ratio: 1440 / 926;
+  justify-self: end;
+  container-type: inline-size;
+}
+.lista-page {
+  position: absolute;
+  inset: 0;
+  padding: 6cqw 6cqw 0 14cqw;
+  border-radius: 6px;
+  color: #1f3a8a;
+  background:
+    linear-gradient(90deg, transparent 10.5cqw, #e3554a99 10.5cqw, #e3554a99 calc(10.5cqw + 1.5px), transparent calc(10.5cqw + 1.5px)),
+    repeating-linear-gradient(transparent 0 calc(8cqw - 1px), #9fb3d699 calc(8cqw - 1px) 8cqw),
+    #fbf8ee;
+  background-position: 0 0, 0 0.6cqw, 0 0;
+  box-shadow: 0 30px 70px #02061266;
+  font: italic 400 5.2cqw / 8cqw 'Fantasque Sans', 'Comic Sans MS', cursive;
+  transform: translateY(calc(var(--swap) * 4%)) scale(calc(1 - var(--swap) * 0.08));
+  filter: brightness(calc(1 - var(--swap) * 0.55));
+}
+.lista-title {
+  margin: 0;
+  font-size: 7.4cqw;
+  line-height: 8cqw;
+  letter-spacing: 0.04em;
+}
+.lista-page ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lista-page li {
+  --w: clamp(0, calc((var(--lista) - 0.03 - var(--i) * 0.075) / 0.08), 1);
+  --s: clamp(0, calc((var(--lista) - 0.44 - var(--i) * 0.022) / 0.05), 1);
+  position: relative;
+  width: fit-content;
+  white-space: nowrap;
+}
+.lista-ink {
+  display: block;
+  padding-right: 0.3em;
+  clip-path: inset(-0.3em calc((1 - var(--w)) * 100%) -0.3em -0.2em);
+}
+.lista-strike {
+  position: absolute;
+  left: -0.25em;
+  right: -0.1em;
+  top: 52%;
+  height: max(2px, 0.45cqw);
+  border-radius: 2px;
+  background: #d63a2f;
+  transform-origin: left;
+  transform: rotate(-2deg) scaleX(var(--s));
+}
+.lista-window {
+  position: absolute;
+  inset: 0;
+  opacity: clamp(0, calc(var(--swap) * 4), 1);
+  transform: translateY(calc((1 - var(--swap)) * 70svh))
+    scale(calc(0.92 + var(--swap) * 0.08));
+}
+.lista-window .desk-bar {
+  height: 2.6cqw;
+  min-height: 16px;
+  font-size: max(9px, 1.05cqw);
+}
+.lista-window .desk-bar i {
+  width: max(6px, 0.8cqw);
+  height: max(6px, 0.8cqw);
+}
+.lista-window img {
+  flex: 1;
+  min-height: 0;
+  object-fit: cover;
+  object-position: top left;
+}
+@media (max-width: 960px) {
+  .lista-stage {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 40px;
+  }
+  .lista-object {
+    justify-self: center;
+    width: min(100%, calc((100svh - 300px) * 1440 / 926));
+  }
+  .lista-line {
+    font-size: clamp(1.9rem, 6.4vw, 3.2rem);
+  }
+}
+@media (max-width: 760px) {
+  .lista-line {
+    font-size: clamp(1.7rem, 8vw, 2.5rem);
+  }
+  .lista-page {
+    border-radius: 4px;
+  }
+}
+.lista-intro.is-still {
+  --lista: 1;
+  --swap: 1;
+  height: auto;
+}
+.lista-intro.is-still .lista-stage {
+  position: relative;
+  height: auto;
+  min-height: 100svh;
+  padding-block: 120px 40px;
+}
+.lista-intro.is-still .lista-page {
+  transform: translate(-6%, 6%) rotate(-3deg) scale(0.92);
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-desk {
+    translate: none;
+  }
+}
+
+/* ───────── SentryDrive ─────────
+   Work card: the fleet screen behind, the driver's alert in front, a dashed
+   line between them: one driver's phone feeding the whole fleet. */
+.sentry-visual {
+  height: 440px;
+  color: #f3f1ec;
+  background:
+    radial-gradient(circle at 22% 78%, #e8641f40, transparent 50%),
+    linear-gradient(160deg, #1a1c22, #121318 60%, #0a0b0e);
+}
+.sentry-wordmark {
+  position: absolute;
+  left: 28px;
+  top: 24px;
+  z-index: 2;
+  display: grid;
+  gap: 6px;
+  font:
+    700 25px/1 Manrope,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+.sentry-wordmark span {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: #e8641f;
+}
+.sentry-fleet-window {
+  position: absolute;
+  right: 64px;
+  top: 92px;
+  width: min(60%, 460px);
+  border-radius: 8px;
+  background: #f6f6f4;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sentry-visual .desk-bar {
+  height: 18px;
+  padding-inline: 8px;
+  gap: 4px;
+  background: #24262d;
+}
+.sentry-visual .desk-bar i {
+  width: 6px;
+  height: 6px;
+  background: #4a4d57;
+}
+.sentry-alert-panel {
+  position: absolute;
+  left: 9%;
+  bottom: 72px;
+  width: min(32%, 230px);
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px #e83e7466,
+    0 0 40px #e83e7440,
+    0 24px 50px #00000099;
+  z-index: 1;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sentry-alert-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.visual-button:hover .sentry-fleet-window {
+  transform: translateY(-2px);
+}
+.visual-button:hover .sentry-alert-panel {
+  transform: translateY(-4px);
+}
+.sentry-note {
+  background: #e8641f;
+  color: #1a0d05;
+}
+.sentry-note .live-dot {
+  background: #1a0d05;
+}
+.sentry-visual .visual-corner {
+  background: #f3f1ec;
+  color: #181a20;
+}
+@media (max-width: 760px) {
+  .sentry-visual {
+    height: 400px;
+  }
+  .sentry-fleet-window {
+    right: 56px;
+    top: 92px;
+    width: calc(100% - 96px);
+  }
+  .sentry-alert-panel {
+    left: 20px;
+    bottom: 100px;
+    width: 40%;
+  }
+  .sentry-note {
+    max-width: calc(100% - 110px);
+  }
+}
+
+/* Story section: two beats, the driver's side then the fleet's, each with
+   its showcase video drifting gently with the scroll. */
+.story-sentry {
+  display: block;
+  padding-top: 0;
+  position: relative;
+}
+.story-sentry > .shell {
+  padding-top: clamp(40px, 8vh, 90px);
+}
+/* The story ends here: melt the charcoal into the page below. */
+.story-sentry::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(80px, 14vh, 160px);
+  background: linear-gradient(transparent, var(--bg));
+  pointer-events: none;
+  z-index: -1;
+}
+.sentry-beats {
+  display: grid;
+  gap: clamp(64px, 10vh, 120px);
+}
+.sentry-beat {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: 56px;
+  align-items: center;
+}
+.sentry-beat-flip {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+}
+.sentry-beat-flip .sentry-beat-copy {
+  order: 2;
+}
+.sentry-beat-copy h3 {
+  margin: 0 0 14px;
+  font:
+    500 clamp(1.5rem, 2.3vw, 2rem) / 1.25 Manrope,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.sentry-beat-copy p:not(.story-step) {
+  font-size: 1.0625rem;
+}
+.sentry-beat-copy .sentry-credit {
+  margin-top: 18px;
+  padding-left: 12px;
+  border-left: 2px solid #e8641f;
+  font-size: var(--text-sm);
+  opacity: 0.8;
+}
+.sentry-screen {
+  --progress: 0.5;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0a0b0e;
+  box-shadow:
+    0 0 0 1px #ffffff14,
+    0 30px 70px #00000080;
+  translate: 0 calc((var(--progress) - 0.5) * 40px);
+}
+.sentry-screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 960px) {
+  .sentry-beat,
+  .sentry-beat-flip {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .sentry-beat-flip .sentry-beat-copy {
+    order: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sentry-screen {
+    translate: none;
+  }
+}
+
+/* ───────── SentryDrive's entrance (BlinkIntro) ─────────
+   The stage pins for 2.2 screens of scroll. Two eyelids close over the whole
+   screen (--lid), the alarm goes off in the dark (--alarm), the phone steps
+   aside for the fleet screen (--swap), and the lids snap open on it.
+   Text sits above the lids; the screens sit below them. */
+.blink-intro {
+  --lid: 0;
+  --alarm: 0;
+  --swap: 0;
+  --q1: 1;
+  --q2: 0;
+  --ans: 0;
+  height: 320svh;
+}
+.blink-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  /* A soft light inside the eye, so the closing lids read against it. */
+  background: radial-gradient(
+    ellipse 75% 60% at 55% 50%,
+    #f3f1ec14,
+    transparent 75%
+  );
+}
+.blink-scene {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.blink-lines {
+  position: relative;
+  z-index: 3;
+  display: grid;
+}
+.blink-line {
+  grid-area: 1 / 1;
+  margin: 0;
+  font:
+    500 clamp(2rem, 4.2vw, 4rem) / 1.06 Manrope,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.blink-line > span {
+  display: block;
+}
+.blink-q1 {
+  opacity: var(--q1);
+  transform: translateY(calc((1 - var(--q1)) * -30%));
+}
+.blink-q2 {
+  opacity: var(--q2);
+  color: #f3f1ec;
+  transform: translateY(calc((1 - var(--q2)) * 20%));
+}
+.blink-dim {
+  color: #f3f1ec80;
+}
+.blink-ans {
+  opacity: var(--ans);
+  transform: translateY(calc((1 - var(--ans)) * 30%));
+}
+.blink-sub {
+  margin-top: 18px;
+  max-width: 26ch;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  opacity: 0.8;
+}
+.blink-object {
+  position: relative;
+  width: min(100%, calc((100svh - 220px) * 1240 / 838));
+  aspect-ratio: 1240 / 838;
+  justify-self: end;
+}
+.blink-fleet {
+  position: absolute;
+  inset: 0;
+  background: #f6f6f4;
+  opacity: var(--swap);
+  transform: scale(calc(0.9 + var(--swap) * 0.1));
+}
+.blink-fleet .desk-bar {
+  height: 26px;
+  background: #24262d;
+  color: #a3a7b3;
+}
+.blink-fleet .desk-bar i {
+  background: #4a4d57;
+}
+.blink-fleet img {
+  flex: 1;
+  min-height: 0;
+  object-fit: cover;
+  object-position: top left;
+}
+/* The driver's alert: centred and large at first, colourless until the
+   alarm, then tucked into the fleet screen's corner. */
+.blink-phone {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  /* From the centre at 56% wide to the lower-left corner at 30%,
+     hanging just off the fleet screen's edge. */
+  left: calc(50% - 41% * var(--swap));
+  top: calc(50% + 34% * var(--swap));
+  width: calc(56% - 26% * var(--swap));
+  aspect-ratio: 816 / 818;
+  translate: -50% -50%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px #e83e74 inset,
+    0 0 calc(var(--alarm) * 80px) #e83e74aa,
+    0 30px 60px #000000aa;
+  filter: saturate(calc(0.2 + var(--alarm) * 0.8 + var(--swap) * 0.8))
+    brightness(calc(0.75 + var(--alarm) * 0.25 + var(--swap) * 0.25));
+}
+.blink-phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.blink-alarm {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  translate: -50% -50%;
+  opacity: var(--alarm);
+  pointer-events: none;
+}
+.blink-alarm span {
+  display: block;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background: #e83e74;
+  color: #fff;
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  box-shadow: 0 0 60px #e83e74aa;
+  animation: blink-pulse 0.9s ease-in-out infinite;
+}
+@keyframes blink-pulse {
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 90px #e83e74;
+  }
+}
+/* The eyelids: taller than half the screen with a curved edge that leaves
+   an eye-shaped gap while drooping. The curve flattens as they shut, so they
+   meet in a near-flat seam across the middle; the rim fades out with it. */
+.blink-lid {
+  --curve: calc(min(22svh, 30vw) * (1 - var(--lid) * 0.8));
+  --rim: rgb(243 241 236 / calc(min(1, (1 - var(--lid)) * 4) * 0.18));
+  position: absolute;
+  z-index: 2;
+  left: -10%;
+  right: -10%;
+  height: 64%;
+  background: #000;
+  opacity: min(1, calc(var(--lid) * 10));
+  pointer-events: none;
+  box-shadow: 0 0 70px 24px #000000e6;
+}
+.blink-lid-top {
+  top: 0;
+  border-radius: 0 0 50% 50% / 0 0 var(--curve) var(--curve);
+  border-bottom: 2px solid var(--rim);
+  transform: translateY(calc(-17% - (1 - var(--lid)) * 95%));
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgb(232 62 116 / calc(var(--alarm) * 0.3)),
+      transparent 60%
+    ),
+    #000;
+}
+.blink-lid-bottom {
+  bottom: 0;
+  border-radius: 50% 50% 0 0 / var(--curve) var(--curve) 0 0;
+  border-top: 2px solid var(--rim);
+  transform: translateY(calc(17% + (1 - var(--lid)) * 95%));
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgb(232 62 116 / calc(var(--alarm) * 0.3)),
+      transparent 60%
+    ),
+    #000;
+}
+@media (max-width: 960px) {
+  .blink-scene {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 40px;
+  }
+  .blink-object {
+    justify-self: center;
+    width: min(100%, calc((100svh - 320px) * 1240 / 838));
+  }
+  .blink-line {
+    font-size: clamp(1.9rem, 6.4vw, 3.2rem);
+  }
+}
+@media (max-width: 760px) {
+  .blink-line {
+    font-size: clamp(1.7rem, 8vw, 2.5rem);
+  }
+  .blink-fleet .desk-bar {
+    height: 18px;
+    font-size: 9px;
+  }
+}
+.blink-intro.is-still {
+  --lid: 0;
+  --alarm: 0;
+  --swap: 1;
+  --q1: 0;
+  --q2: 0;
+  --ans: 1;
+  height: auto;
+}
+.blink-intro.is-still .blink-stage {
+  position: relative;
+  height: auto;
+  min-height: 100svh;
+  padding-block: 120px 40px;
+}
+.blink-intro.is-still .blink-scene {
+  min-height: calc(100svh - 160px);
+}
+.blink-intro.is-still .blink-lid,
+.blink-intro.is-still .blink-alarm {
+  display: none;
+}
