@@ -70,7 +70,7 @@ export const projects = [
     featured: true,
     showcased: true,
     role: 'Sole Developer',
-    status: 'Google Play · Closed testing',
+    status: 'Available on Google Play',
     tagline: 'Swipe. Slash. Hold the wall.',
     description:
       'An Android action game where every swipe becomes a sword slash. Hold the castle wall against monster hordes across five areas, with pattern-traced sword skills and a boss at the end of each.',
@@ -81,7 +81,12 @@ export const projects = [
       'Built an automated balance bot that simulates full runs for difficulty tuning.',
       'Handled the Play Store release workflow: signed App Bundles, content ratings, large-screen compatibility, asset licensing and credits, and the privacy policy.',
     ],
-    links: [],
+    links: [
+      {
+        label: 'Google Play',
+        url: 'https://play.google.com/store/apps/details?id=com.saikenstudio.slashhero&hl=en',
+      },
+    ],
     media: {
       combat: '/media/slashhero-combat.webp',
       boss: '/media/slashhero-boss.webp',

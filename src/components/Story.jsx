@@ -382,7 +382,7 @@ export default function Story() {
           <div className="story-slash-head">
             <div className="story-copy">
               <p className="story-kicker mono" data-reveal>
-                02 / MOBILE GAME · CLOSED TESTING ON GOOGLE PLAY
+                02 / MOBILE GAME · AVAILABLE ON GOOGLE PLAY
               </p>
               <div className="story-name" data-reveal>
                 <h2 id="slashhero-title">{slashhero.name}</h2>
@@ -435,6 +435,16 @@ export default function Story() {
               <li key={item}>{item}</li>
             ))}
           </ul>
+          <div className="story-actions" data-reveal>
+            <a
+              className="button story-button"
+              href={slashhero.links[0].url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Get Slash Hero on Google Play <Icon size={16} />
+            </a>
+          </div>
         </div>
       </section>
 
